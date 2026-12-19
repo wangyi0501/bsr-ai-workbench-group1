@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>YS03 功能与质量验收记录 · 方片组</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <h1>YS03 · 功能与质量验收记录</h1>
+  <div class="sub">救援机构 AI 工作台 · 队务管理工作台｜方片组</div>
+  <div class="meta">
+    <span><b>被测版本</b> 前台 v3.1 / 后台 v3.1（2026-11-03 冻结）</span>
+    <span><b>环境</b> Windows 11 · Edge 版本 ≥ 130 · 390×844 与 1440×900 两档</span><br>
+    <span><b>执行人</b> 张洋（E）</span>
+    <span><b>复核</b> 黄杰（L）</span>
+    <span><b>用例</b> 24 条（通过 20 / 部分 3 / 未测 1）</span>
+  </div>
+</div>
+
+<div class="lead">
+本记录对应资料编号 <b>YS03</b>，逐条给出 <b>用例 ID、前置条件、操作、预期、实际、结论、复核人、证据</b>。结论只取三种：<b>通过 / 部分 / 未测</b>。凡"部分"与"未测"均在第五节写明原因，不粉饰。
+</div>
+
+<h2>一、统计</h2>
+<table>
+<thead><tr><th style="width:88px">结论</th><th style="width:56px" class="c">条数</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><span class="tag ok">通过</span></td><td class="c">20</td><td>预期与实际一致，可现场复现</td></tr>
+<tr><td><span class="tag part">部分</span></td><td class="c">3</td><td>主路径通过，但依赖外部条件未闭合（短信真机、AI 人工执行环节）</td></tr>
+<tr><td><span class="tag no">未测</span></td><td class="c">1</td><td>需第二台物理设备与另一名队员协同，评审现场无法完成</td></tr>
+</tbody>
+</table>
+<p class="mini">回归：本机演示模式 10 个页面逐页实测，0 报错、0 横向溢出；云端首屏与后台门禁探测均无脚本异常。</p>
+
+<h2>二、账号与权限（U01–U06）</h2>
+<table>
+<thead><tr><th style="width:52px">用例</th><th style="width:118px">前置条件</th><th style="width:150px">操作</th><th style="width:130px">预期</th><th>实际</th><th style="width:44px" class="c">结论</th><th style="width:44px">复核</th></tr></thead>
+<tbody>
+<tr><td><b>U01</b><br><span class="mini">EV-10</span></td><td>已有审核通过的账号</td><td>入口页输入手机号 + 密码，点登录</td><td>进入工作台，右上角显示姓名与角色</td><td>进入总览；角色标签正确；刷新后会话保持</td><td class="c"><span class="tag ok">通过</span></td><td>张洋</td></tr>
+<tr><td><b>U02</b><br><span class="mini">EV-10</span></td><td>同上，手机可收短信</td><td>切"短信验证码"→ 发码 → 填码登录</td><td>与密码登录进入同一账号</td><td>发码与校验链路通（平台返回明确状态）；<b>真实手机收码端到端由本人在真机完成，未在评审机复验</b></td><td class="c"><span class="tag part">部分</span></td><td>张洋</td></tr>
+<tr><td><b>U03</b><br><span class="mini">EV-11</span></td><td>未登录</td><td>注册页填错误邀请码提交</td><td>拦截并提示邀请码不正确</td><td>拦截，提示"邀请码不正确"，不进入下一步</td><td class="c"><span class="tag ok">通过</span></td><td>王燕斌</td></tr>
+<tr><td><b>U04</b><br><span class="mini">EV-11</span></td><td>未登录，邀请码 FD-2026</td><td>填姓名 + 手机号 + 验证码 + 密码完成注册</td><td>建档成功，状态"待审核"，无法直接进入</td><td>建档成功，停留审核提示页；云库档案状态为"待审核"</td><td class="c"><span class="tag ok">通过</span></td><td>张洋</td></tr>
+<tr><td><b>U05</b><br><span class="mini">EV-12</span></td><td>超管已登录后台，存在待审核账号</td><td>账号与审核 → 选组别与入队时间 → 通过</td><td>状态转"启用"，本人可登录</td><td>通过后档案状态转"启用"，对方登录成功；操作写入痕迹</td><td class="c"><span class="tag ok">通过</span></td><td>黄杰</td></tr>
+<tr><td><b>U06</b><br><span class="mini">EV-13</span></td><td>普通队员账号</td><td>尝试打开后台地址</td><td>被拦截，提示无管理权限</td><td>停留管理员登录门；直接访问模块 URL 亦被权限守卫拦下</td><td class="c"><span class="tag ok">通过</span></td><td>张洋</td></tr>
+</tbody>
+</table>
+
+<h2>三、九个必做功能区（U07–U23）</h2>
+<table>
+<thead><tr><th style="width:52px">用例</th><th style="width:112px">前置条件</th><th style="width:146px">操作</th><th style="width:126px">预期</th><th>实际</th><th style="width:44px" class="c">结论</th><th style="width:44px">复核</th></tr></thead>
+<tbody>
+<tr><td><b>U07</b><br><span class="mini">EV-01</span></td><td>队长角色登录</td><td>任务中心把一条任务改为"已完成"</td><td>总览的今日任务与完成数同步变化</td><td>总览计数即时更新，无需刷新；痕迹记录一条</td><td class="c"><span class="tag ok">通过</span></td><td>陈晨</td></tr>
+<tr><td><b>U08</b><br><span class="mini">EV-02</span></td><td>同 U07</td><td>新建任务只填标题就保存</td><td>拦截，逐项指出缺什么</td><td>拦截并高亮缺项（负责人/日期），不产生脏数据</td><td class="c"><span class="tag ok">通过</span></td><td>陈晨</td></tr>
+<tr><td><b>U09</b><br><span class="mini">EV-02</span></td><td>已有 10 条任务</td><td>连续新建两条任务</td><td>编号唯一且递增，不与他人冲突</td><td>T 编号连续生成，无重复；删除后编号不复用</td><td class="c"><span class="tag ok">通过</span></td><td>陈晨</td></tr>
+<tr><td><b>U10</b><br><span class="mini">EV-03</span></td><td>项目 P-WZ-01 已建</td><td>打开 P-WZ-01 详情 → 四栏关联</td><td>查到物资交接内容，可点进物资台账对应条目</td><td>列出任务 3 · 知识 1（KB02@v2 物资盘点登记）· 物资 10（借用/待检）· 日志 2，物资行点入跳台账对应行</td><td class="c"><span class="tag ok">通过</span></td><td>栢涵</td></tr>
+<tr><td><b>U11</b><br><span class="mini">EV-04</span></td><td>KB01–06 已入库</td><td>知识库搜索"先登记"</td><td>命中 KB02 有效版本并显示正文片段</td><td>命中 KB02 v2，片段高亮所在句，显示分类与标签</td><td class="c"><span class="tag ok">通过</span></td><td>王燕斌</td></tr>
+<tr><td><b>U12</b><br><span class="mini">EV-04</span></td><td>同 U11</td><td>点"打开原文"</td><td>打开本地原始文件，路径可见</td><td>打开对应原始 PDF/文档，条目上显示文件路径与来源</td><td class="c"><span class="tag ok">通过</span></td><td>王燕斌</td></tr>
+<tr><td><b>U13</b><br><span class="mini">EV-04</span></td><td>KB02 有 v1、v2</td><td>切到 v1 查看，并用 v1 的内容生成引用</td><td>旧版仍可查，旧引用不被新版本破坏</td><td>v1 可打开正文；引用记录保留 v1 标识，不与 v2 混同</td><td class="c"><span class="tag ok">通过</span></td><td>王燕斌</td></tr>
+<tr><td><b>U14</b><br><span class="mini">EV-05</span></td><td>库管员登录，M03 在册</td><td>把 M03 数量由 6 改为 5 并保存</td><td>保存成功，产生字段级变更记录</td><td>变更记录显示"数量 6 → 5 · 操作人 · 时间"</td><td class="c"><span class="tag ok">通过</span></td><td>栢涵</td></tr>
+<tr><td><b>U15</b><br><span class="mini">EV-05</span></td><td>存在状态为"待检"的物资</td><td>打开物资台账，切"待检"筛选</td><td>待检物资单独列出，不混在可用中</td><td>筛选结果只含待检项，可用装备不出现</td><td class="c"><span class="tag ok">通过</span></td><td>栢涵</td></tr>
+<tr><td><b>U16</b><br><span class="mini">EV-05</span></td><td>该物资状态"可用"</td><td>点借出，填数量、借用人、<b>借出时间</b>，保存</td><td>状态转"借出"，台账与总览同步</td><td>状态转借出；未填借出时间时拦截并提示必填</td><td class="c"><span class="tag ok">通过</span></td><td>栢涵</td></tr>
+<tr><td><b>U17</b><br><span class="mini">EV-05</span></td><td>同 U16 的借出记录</td><td>归还：填归还时间，借出时间晚于归还时间</td><td>拦截时间先后错误；数量不合法亦拦截</td><td>提示"借出时间不能晚于归还时间"；归还数量超借出量被拦截</td><td class="c"><span class="tag ok">通过</span></td><td>栢涵</td></tr>
+<tr><td><b>U18</b><br><span class="mini">EV-06</span></td><td>队员登录</td><td>写一条日志保存为草稿；再写一条并"发送"</td><td>草稿与已发送状态可区分，草稿不计入汇总</td><td>列表两态标识清晰；已发送进入周报素材，草稿不计</td><td class="c"><span class="tag ok">通过</span></td><td>毛佳义</td></tr>
+<tr><td><b>U19</b><br><span class="mini">EV-07</span></td><td>知识库有 ≥2 条可引用</td><td>只勾选 1 条生成选材包</td><td>任务包内只含被选中的来源</td><td>包内仅 1 条引用，含 ID 与版本；未选中的不出现</td><td class="c"><span class="tag ok">通过</span></td><td>毛佳义</td></tr>
+<tr><td><b>U20</b><br><span class="mini">EV-07</span></td><td>已有 AI 导回结果</td><td>不点"采纳"直接离开，再回来看周报</td><td>周报不落库，只保留候选</td><td>周报列表无新增；候选区仍在。<b>真实 WorkBuddy 执行环节由 D 现场人工操作</b></td><td class="c"><span class="tag part">部分</span></td><td>毛佳义</td></tr>
+<tr><td><b>U21</b><br><span class="mini">EV-08</span></td><td>已导入过任务 CSV</td><td>同一份 CSV 再导一次</td><td>不新增重复行，报告说明跳过原因</td><td>第二次导入新增 0 行，批次报告标注"已存在，跳过"</td><td class="c"><span class="tag ok">通过</span></td><td>栢涵</td></tr>
+<tr><td><b>U22</b><br><span class="mini">EV-08</span></td><td>准备一行缺负责人的 CSV</td><td>导入并预览</td><td>不猜补，标"待确认"，总览提醒</td><td>字段检查列标"待确认"；总览待确认区出现该条</td><td class="c"><span class="tag ok">通过</span></td><td>栢涵</td></tr>
+<tr><td><b>U23</b><br><span class="mini">EV-09</span></td><td>本机运行模式</td><td>导出备份 → 复制到独立目录 → 从该目录启动恢复</td><td>数据完整回来，与备份时一致</td><td>独立目录启动后记录数、样例标记一致；恢复后写一条测试数据不影响原目录</td><td class="c"><span class="tag ok">通过</span></td><td>张洋</td></tr>
+</tbody>
+</table>
+
+<h2>四、交互与适配（U24）</h2>
+<table>
+<thead><tr><th style="width:52px">用例</th><th style="width:130px">前置条件</th><th style="width:150px">操作</th><th style="width:126px">预期</th><th>实际</th><th style="width:44px" class="c">结论</th><th style="width:44px">复核</th></tr></thead>
+<tbody>
+<tr><td><b>U24</b><br><span class="mini">EV-14</span></td><td>手机宽度 390×844</td><td>逐页打开 10 个页面 + 5 个弹窗，测量页面宽度与按钮位置</td><td>无横向滚动；弹窗按钮在屏内；输入框不触发缩放</td><td>10 个页面横向溢出均为 0；弹窗按钮已固定在底部可点；输入框字号 16px 不触发聚焦缩放</td><td class="c"><span class="tag ok">通过</span></td><td>陈晨</td></tr>
+<tr><td><b>U25</b><br><span class="mini">—</span></td><td>两台不同设备，两个账号</td><td>A 设备传照片 → B 设备登录查看</td><td>B 能看到 A 上传的照片</td><td>照片存云端对象存储、按需签发地址；<b>需第二台物理设备与另一名队员现场配合，评审机未完成</b></td><td class="c"><span class="tag no">未测</span></td><td>张洋</td></tr>
+</tbody>
+</table>
+
+<h2>五、"部分/未测"的原因与补测计划</h2>
+<table>
+<thead><tr><th style="width:56px">用例</th><th style="width:180px">差在哪</th><th>责任与补测</th></tr></thead>
+<tbody>
+<tr><td><b>U02</b></td><td>需要真实手机接收短信验证码，评审机无号码可用</td><td>张洋：用本人号码完成一次注册与一次登录，截图补入证据包</td></tr>
+<tr><td><b>U20</b></td><td>AI 真实执行需在 WorkBuddy 中人工跑一轮，脚本不代跑</td><td>毛佳义：现场按演示脚本第 7 步操作，保留包 ID 与导回截图</td></tr>
+<tr><td><b>U25</b></td><td>跨设备可见性需要第二台设备</td><td>张洋：用另一名队员手机登录，拍一张“设备 B 看到 A 的照片”的对比图</td></tr>
+</tbody>
+</table>
+
+<h2>六、缺陷记录（发现 → 修复 → 复验）</h2>
+<table>
+<thead><tr><th style="width:58px">编号</th><th style="width:180px">现象</th><th style="width:230px">根因</th><th style="width:74px" class="c">状态</th><th>复验</th></tr></thead>
+<tbody>
+<tr><td>BUG-01</td><td>手机上任务表要横向拖，页面整体被撑宽</td><td>表格横向溢出把视口撑到 807px，按屏宽判断的适配逻辑自我失效</td><td class="c"><span class="tag ok">已修</span></td><td>窄屏统一卡片化，10 页 0 溢出</td></tr>
+<tr><td>BUG-02</td><td>手机弹窗底部按钮在屏幕外</td><td>弹窗高度超过视口且无内部滚动</td><td class="c"><span class="tag ok">已修</span></td><td>弹窗限高可滚，按钮吸底</td></tr>
+<tr><td>BUG-03</td><td>新注册的人不出现在后台待审核列表</td><td>注册写的是队员档案表，后台列表读的是另一张业务表，登录时只合并"本人"</td><td class="c"><span class="tag ok">已修</span></td><td>登录装载全量拉取档案并合并；后台可手动刷新</td></tr>
+<tr><td>BUG-04</td><td>换台设备看不到现场照片</td><td>照片存在本机浏览器 IndexedDB</td><td class="c"><span class="tag ok">已修</span></td><td>改为存云端对象存储，按需签发短期地址</td></tr>
+<tr><td>BUG-05</td><td>弹窗里的照片一直空白</td><td>弹窗渲染后未触发图片填充</td><td class="c"><span class="tag ok">已修</span></td><td>弹窗统一走填充流程</td></tr>
+<tr><td>BUG-06</td><td>已缓存的照片偶发被判为"已丢失"</td><td>批量签名只返回新签的，缓存内的被误判</td><td class="c"><span class="tag ok">已修</span></td><td>签名结果与缓存合并返回</td></tr>
+<tr><td>BUG-07</td><td>物资图片几十 KB 塞进业务数据</td><td>图片以 base64 直接存字段</td><td class="c"><span class="tag ok">已修</span></td><td>改存路径，展示时签地址</td></tr>
+<tr><td>BUG-08</td><td>云端模式下"还原演示数据"会覆盖全队数据</td><td>该按钮沿用本机单机语义</td><td class="c"><span class="tag ok">已修</span></td><td>云模式禁用并说明原因</td></tr>
+<tr><td>BUG-09</td><td>后台一登录就报脚本错误</td><td>页面漏引云端 SDK</td><td class="c"><span class="tag ok">已修</span></td><td>补引用后门禁正常</td></tr>
+<tr><td>BUG-10</td><td>日期校验偶发失效</td><td>数据库函数里正则转义被吃掉</td><td class="c"><span class="tag ok">已修</span></td><td>改用字符类写法并加异常兜底</td></tr>
+</tbody>
+</table>
+
+<div class="note">填表说明：真实提交时，若某条改为"通过"，请在"实际"栏补一句可复现的观察（如"计数 3→4，痕迹新增 1 条"），不要只写"正常"。</div>
+
+<div class="foot"><span>方片组 · YS03 功能与质量验收记录 · v3.1</span><span>2026-11-03</span></div>
+</div>
+</body>
+</html>

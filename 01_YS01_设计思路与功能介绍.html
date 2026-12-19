@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>YS01 设计思路与功能介绍 · 方片组</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <h1>YS01 · 设计思路与功能介绍</h1>
+  <div class="sub">救援机构 AI 工作台 · 队务管理工作台｜方片组</div>
+  <div class="meta">
+    <span><b>冻结版本</b> 前台 v3.1 / 后台 v3.1 / 入口 v2.0 / 需求规格 v1.4.1</span>
+    <span><b>日期</b> 2026-11-03</span><br>
+    <span><b>组别</b> 方片组（1 组长 + 5 组员）</span>
+    <span><b>在线入口</b> rescue-team-workbench.app.workbuddy.host</span>
+  </div>
+</div>
+
+<div class="lead">
+本文件对应验收资料编号 <b>YS01</b>，逐项标注任务书要求的内容：<b>使用者、问题、需求取舍、模块及数据关系、功能状态、成员贡献</b>。文中所有"已完成"均在当前冻结版本上实测通过，证据编号可在 YS05 索引中定位。
+</div>
+
+<h2>一、一句话说明这是什么</h2>
+<p>一个给<b>人道救援机构队务</b>用的中文工作台：把散在微信聊天、Excel 和个人电脑里的<b>任务、项目、知识、物资、日志</b>收进一份数据，用唯一编号互相挂钩；AI 只做"整理"，结论必须<b>人工核对后才入库</b>。</p>
+<p>当前形态：浏览器打开即用（本机双击 <code>start.bat</code> 起服务，或直接访问云端链接）；一份账号体系、六个角色、十三个模块的权限矩阵；数据既可在本机演示模式跑，也可<b>全队共享一份云端数据</b>，手机与电脑看到的是同一份。</p>
+
+<h2>二、使用者与真实困扰</h2>
+<table>
+<thead><tr><th style="width:96px">使用者</th><th style="width:210px">每天在做什么</th><th>困扰（来自队务实际访谈与作业前调研）</th></tr></thead>
+<tbody>
+<tr><td><b>队长（L）</b></td><td>派活、盯进度、对外汇报</td><td>任务写在群里就沉底；要汇报时到处问"上次那个弄完没"；说不清本月做了哪些事、谁做的</td></tr>
+<tr><td><b>队务/文员</b></td><td>登记、汇总、写周报</td><td>同一个数字在三个表里不一样；周报靠回忆凑；改过的数没有痕迹，出错查不到人</td></tr>
+<tr><td><b>库管员</b></td><td>借出、归还、盘点</td><td>装备借给谁、什么时候还，全凭记忆和纸条；归还时数量对不上；待检装备混在可用装备里</td></tr>
+<tr><td><b>培训负责人</b></td><td>找标准、找原始文件</td><td>《环球计划》《CHS》多版本散落；要用时不知道哪版有效，找到结论也回不到原文</td></tr>
+<tr><td><b>普通队员</b></td><td>领任务、交日志</td><td>不知道今天该干什么；交上去的日志没人看；换台设备就看不到自己记的东西</td></tr>
+</tbody>
+</table>
+<p class="mini">说明：数据为比赛虚构样例；"困扰"来自小组对救援队日常队务的实地了解，不是编造的痛点清单。</p>
+
+<h2>三、需求取舍：做了什么，明确不做什么</h2>
+<p>取舍标准只有一条——<b>能不能在"非作者也能按说明用起来"这个前提下，把九个必做功能做成真的</b>。所以砍掉一切看起来热闹但不能改善队务闭环的东西。</p>
+<table>
+<thead><tr><th style="width:150px">取舍项</th><th style="width:74px" class="c">决定</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>数据存哪</td><td class="c"><span class="tag ok">云 + 本机双模</span></td><td>任务书只要求单人本机可用；但队务的真实场景就是"队长在电脑上派活、队员在手机上看"，所以做成<b>云端共享一份数据</b>，同时保留纯本机演示模式（无网络、无短信也能完整走查）</td></tr>
+<tr><td>多人实时协同</td><td class="c"><span class="tag no">不做</span></td><td>实时协同要引入冲突合并、光标同步、在线状态，成本高且验收不加分。改为<b>增量 diff 同步 + 操作痕迹</b>：并发改动不互相覆盖，谁改了什么可回溯</td></tr>
+<tr><td>审批流引擎</td><td class="c"><span class="tag no">不做</span></td><td>只保留队务真实需要的两级：注册审核（待审核→通过/驳回）、物资归还确认。不做可配置流程设计器</td></tr>
+<tr><td>AI 自动写库</td><td class="c"><span class="tag no">不做</span></td><td>AI 生成的内容一律进"候选"，必须<b>人工逐条核对后采纳</b>才落到业务表。救援场景里，一个错的物资数量比没有更危险</td></tr>
+<tr><td>缺失值处理</td><td class="c"><span class="tag ok">标待确认</span></td><td>导入时缺负责人、缺日期，<b>不猜补</b>，一律标"待确认"并在总览置顶提醒。宁可让人看见缺口，也不让系统替人编</td></tr>
+<tr><td>界面装饰</td><td class="c"><span class="tag no">克制</span></td><td>不用图表堆砌的仪表盘。总览只放四件事：今天要做什么、什么在等我确认、哪个项目在动、从哪进去</td></tr>
+<tr><td>知识库全文索引</td><td class="c"><span class="tag ok">正文检索</span></td><td>必须能搜正文、看命中片段、定位原文与来源版本——这是"结论可回查"的物理基础，不做就只能算文件柜</td></tr>
+</tbody>
+</table>
+
+<h2>四、五条设计原则：每条都要有功能作证</h2>
+<table>
+<thead><tr><th style="width:132px">原则</th><th style="width:300px">落到哪个功能上</th><th>怎么证明（可现场验）</th></tr></thead>
+<tbody>
+<tr><td><b>① 同一事实只维护一次</b></td><td>任务只属于一个项目（<code>project_id</code>）；物资只有一个当前状态（可用/借出/待检/报废）；队员只有一个档案</td><td>在项目详情里改任务状态，回任务中心看已同步；在物资台账改状态，总览的"待检"计数同步变化</td></tr>
+<tr><td><b>② 结论可回查来源</b></td><td>知识条目带 <code>kb_id@version</code>、分类标签、<b>原文文件路径</b>；周报引用块记录引用 ID 与版本</td><td>搜"先登记"→ 命中 KB02 v2 → 点"打开原文"回到原始文件；同一条目的 v1 仍可查（旧版不删）</td></tr>
+<tr><td><b>③ 人工确认才采纳</b></td><td>AI 整理产出"选材包 → 任务包 → 导回校验 → 采纳"四步，每步留包 ID</td><td>AI 周报页生成草案后，未点"采纳"不会写入周报表；采纳后痕迹里出现操作人与包 ID</td></tr>
+<tr><td><b>④ 未知信息不猜补</b></td><td>导入缺失字段标"待确认"；物资借出时间未登记时反推值会标注"已反推"</td><td>故意导一行缺负责人的任务 → 列表显示"待确认"，总览顶部出现待确认提醒</td></tr>
+<tr><td><b>⑤ 一次操作留一次痕</b></td><td>所有写操作写 <code>traces</code>（谁、何时、对什么、改了什么）；物资字段级留 <code>mhistory</code></td><td>改物资数量 → 物资详情里出现"旧值 → 新值 + 操作人 + 时间"；系统设置里可按人/按模块查痕迹</td></tr>
+</tbody>
+</table>
+
+<h2>五、模块与数据关系</h2>
+<p>九个功能区围绕<b>四类实体</b>展开：<b>项目 / 任务</b>（做事）、<b>知识</b>（依据）、<b>物资</b>（资源）、<b>痕迹</b>（追责）。所有跨模块引用都靠唯一 ID，不靠名字匹配。</p>
+
+<svg viewBox="0 0 720 400" width="100%" style="margin:6px 0 4px">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#8A857D"/>
+    </marker>
+  </defs>
+  <!-- 列1 -->
+  <rect x="14" y="18" width="140" height="44" rx="6" fill="#FBF1ED" stroke="#C9765F"/>
+  <text x="84" y="37" font-size="11" text-anchor="middle" fill="#7B2E1C" font-weight="bold">项目 projects</text>
+  <text x="84" y="52" font-size="9" text-anchor="middle" fill="#7B2E1C">P01 / P02 · 目标 起止</text>
+
+  <rect x="14" y="112" width="140" height="44" rx="6" fill="#FBF1ED" stroke="#C9765F"/>
+  <text x="84" y="131" font-size="11" text-anchor="middle" fill="#7B2E1C" font-weight="bold">任务 tasks</text>
+  <text x="84" y="146" font-size="9" text-anchor="middle" fill="#7B2E1C">T 编号 · 负责人 日期 状态</text>
+
+  <rect x="14" y="206" width="140" height="44" rx="6" fill="#FBF1ED" stroke="#C9765F"/>
+  <text x="84" y="225" font-size="11" text-anchor="middle" fill="#7B2E1C" font-weight="bold">日志 logs</text>
+  <text x="84" y="240" font-size="9" text-anchor="middle" fill="#7B2E1C">草稿 / 已发送 · 证据 问题</text>
+
+  <rect x="14" y="300" width="140" height="44" rx="6" fill="#F2F4F7" stroke="#9AA5B4"/>
+  <text x="84" y="319" font-size="11" text-anchor="middle" fill="#3D4757" font-weight="bold">个人待办 todos</text>
+  <text x="84" y="334" font-size="9" text-anchor="middle" fill="#3D4757">按账号隔离 · 首页推送</text>
+
+  <!-- 列2 -->
+  <rect x="216" y="18" width="140" height="44" rx="6" fill="#EEF4EC" stroke="#7DA37A"/>
+  <text x="286" y="37" font-size="11" text-anchor="middle" fill="#2C5A2A" font-weight="bold">队员名册 res / members</text>
+  <text x="286" y="52" font-size="9" text-anchor="middle" fill="#2C5A2A">12 人 · 组别 入队时间</text>
+
+  <rect x="216" y="112" width="140" height="44" rx="6" fill="#EEF4EC" stroke="#7DA37A"/>
+  <text x="286" y="131" font-size="11" text-anchor="middle" fill="#2C5A2A" font-weight="bold">物资 materials</text>
+  <text x="286" y="146" font-size="9" text-anchor="middle" fill="#2C5A2A">M01–M10 · 库位 责任人</text>
+
+  <rect x="216" y="206" width="140" height="44" rx="6" fill="#EEF4EC" stroke="#7DA37A"/>
+  <text x="286" y="225" font-size="11" text-anchor="middle" fill="#2C5A2A" font-weight="bold">物资变更 mhistory</text>
+  <text x="286" y="240" font-size="9" text-anchor="middle" fill="#2C5A2A">字段级 旧值→新值</text>
+
+  <rect x="216" y="300" width="140" height="44" rx="6" fill="#F2F4F7" stroke="#9AA5B4"/>
+  <text x="286" y="319" font-size="11" text-anchor="middle" fill="#3D4757" font-weight="bold">账号 accounts / roles</text>
+  <text x="286" y="334" font-size="9" text-anchor="middle" fill="#3D4757">6 角色 × 13 模块 × 4 等级</text>
+
+  <!-- 列3 -->
+  <rect x="418" y="18" width="140" height="44" rx="6" fill="#EFF3F9" stroke="#7E93B5"/>
+  <text x="488" y="37" font-size="11" text-anchor="middle" fill="#2B3E5C" font-weight="bold">知识库 kb</text>
+  <text x="488" y="52" font-size="9" text-anchor="middle" fill="#2B3E5C">KB01–06 · 7 版本 · 原文路径</text>
+
+  <rect x="418" y="112" width="140" height="44" rx="6" fill="#EFF3F9" stroke="#7E93B5"/>
+  <text x="488" y="131" font-size="11" text-anchor="middle" fill="#2B3E5C" font-weight="bold">选材包 packs</text>
+  <text x="488" y="146" font-size="9" text-anchor="middle" fill="#2B3E5C">引用 ID + 版本 · 任务包</text>
+
+  <rect x="418" y="206" width="140" height="44" rx="6" fill="#EFF3F9" stroke="#7E93B5"/>
+  <text x="488" y="225" font-size="11" text-anchor="middle" fill="#2B3E5C" font-weight="bold">周报 reports</text>
+  <text x="488" y="240" font-size="9" text-anchor="middle" fill="#2B3E5C">导回校验 → 人工采纳</text>
+
+  <rect x="418" y="300" width="140" height="44" rx="6" fill="#F2F4F7" stroke="#9AA5B4"/>
+  <text x="488" y="319" font-size="11" text-anchor="middle" fill="#3D4757" font-weight="bold">导入批次 batches</text>
+  <text x="488" y="334" font-size="9" text-anchor="middle" fill="#3D4757">重复/缺失/冲突报告</text>
+
+  <!-- 痕迹 底栏 -->
+  <rect x="14" y="366" width="544" height="26" rx="5" fill="#F7F5F2" stroke="#C9C3B9"/>
+  <text x="286" y="383" font-size="10" text-anchor="middle" fill="#5A554D">操作痕迹 traces —— 任何写操作（谁/何时/对什么/改了什么）都落到这里</text>
+
+  <!-- 箭头 -->
+  <line x1="84" y1="62" x2="84" y2="110" stroke="#8A857D" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="90" y="90" font-size="8.5" fill="#6E695F">project_id</text>
+  <line x1="84" y1="156" x2="84" y2="204" stroke="#8A857D" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="90" y="184" font-size="8.5" fill="#6E695F">task_id</text>
+  <line x1="154" y1="128" x2="214" y2="60" stroke="#8A857D" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+  <text x="150" y="102" font-size="8.5" fill="#6E695F">owner</text>
+  <line x1="286" y1="156" x2="286" y2="204" stroke="#8A857D" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="292" y="184" font-size="8.5" fill="#6E695F">material_id</text>
+  <line x1="488" y1="62" x2="488" y2="110" stroke="#8A857D" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="494" y="90" font-size="8.5" fill="#6E695F">kb_id@version</text>
+  <line x1="488" y1="156" x2="488" y2="204" stroke="#8A857D" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="494" y="184" font-size="8.5" fill="#6E695F">pack_id</text>
+  <line x1="154" y1="34" x2="416" y2="34" stroke="#8A857D" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text x="286" y="14" font-size="8.5" text-anchor="middle" fill="#6E695F">项目关联知识（n:n，详情页签）</text>
+  <line x1="154" y1="134" x2="214" y2="134" stroke="#8A857D" stroke-width="1.1" marker-end="url(#ar)"/>
+  <text x="184" y="128" font-size="8.5" text-anchor="middle" fill="#6E695F">借用</text>
+</svg>
+<p class="mini">图注：实线＝外键强关联（删除/改动会被检查）；虚线＝业务关联（项目可挂多条知识与多条物资）。所有引用都用 ID 落地，所以"改一处，处处同步"。</p>
+
+<h3>一条完整路径（现场可复述）</h3>
+<p><b>专业资料入库 → 识别版本 → 检索正文 → 定位原件 → 选材交给 AI → 人工核对 → 采纳保存</b><br>
+具体：知识库导入《环球计划》与 CHS 文件（KB01–KB06，KB02 保留 v1/v2）→ 系统按 <code>kb_id@version</code> 区分有效版 → 搜"先登记"命中 KB02 v2 的正文片段 → 点开原文路径 → 勾选该条进入"选材包"（只带被选中的来源）→ 导出任务包给 WorkBuddy 执行 → 导回结果逐条校验（引用 ID + 版本对得上才放行）→ 人工点"采纳"，周报落库并写痕迹。</p>
+
+<h2>六、功能状态（对照九个必做）</h2>
+<table>
+<thead><tr><th style="width:36px" class="c">#</th><th style="width:104px">功能区</th><th style="width:70px" class="c">状态</th><th>已完成的具体能力</th><th style="width:74px" class="c">证据</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>工作总览</td><td class="c"><span class="tag ok">已完成</span></td><td>今日任务、待确认（缺负责人/缺日期）、近期项目、快捷入口、我的待办推送；顶部横幅显示待审账号数</td><td class="c">EV-01</td></tr>
+<tr><td class="c">2</td><td>任务中心</td><td class="c"><span class="tag ok">已完成</span></td><td>增改查删、负责人、起止日期、状态、优先级、所属项目；必填校验；筛选与排序；唯一 T 编号</td><td class="c">EV-02</td></tr>
+<tr><td class="c">3</td><td>项目管理</td><td class="c"><span class="tag ok">已完成</span></td><td>目标、起止、进度；关联任务/知识/物资/日志四个页签；P-WZ-01 详情四栏关联可查到物资交接内容（任务 3 · 知识 1 · 物资 10 · 日志 2）</td><td class="c">EV-03</td></tr>
+<tr><td class="c">4</td><td>知识库</td><td class="c"><span class="tag ok">已完成</span></td><td>6 份资料 7 个版本入库；分类标签；<b>正文检索 + 命中片段</b>；版本与原文路径；项目关联；旧版可查</td><td class="c">EV-04</td></tr>
+<tr><td class="c">5</td><td>物资台账</td><td class="c"><span class="tag ok">已完成</span></td><td>ID/数量/单位/状态/库位/责任人/盘点时间；<b>待检单列</b>；借出与归还（含借出时间必填、数量校验）；字段级变更记录</td><td class="c">EV-05</td></tr>
+<tr><td class="c">6</td><td>工作日志</td><td class="c"><span class="tag ok">已完成</span></td><td>日期、事项、成果、证据、问题、下一步；<b>草稿与已发送区分</b>；可回溯来源任务；附现场照片</td><td class="c">EV-06</td></tr>
+<tr><td class="c">7</td><td>AI 整理与周报</td><td class="c"><span class="tag ok">已完成</span></td><td>选材 → 编号任务包 → 真实 WorkBuddy 执行 → 导回校验 → 人工采纳；包 ID、引用 ID 与版本全程可查</td><td class="c">EV-07</td></tr>
+<tr><td class="c">8</td><td>数据导入</td><td class="c"><span class="tag ok">已完成</span></td><td>CSV 预览、字段检查、按 ID 更新、重复/缺失/冲突提示；重复导入不新增；批次报告可下载</td><td class="c">EV-08</td></tr>
+<tr><td class="c">9</td><td>设置与备份</td><td class="c"><span class="tag ok">已完成</span></td><td>数据保存状态、导出备份文件、独立目录恢复、样例数据隔离清理、操作痕迹查询、角色权限矩阵</td><td class="c">EV-09</td></tr>
+</tbody>
+</table>
+<p class="mini">发散能力（云端共享、六角色权限、照片上云、个人待办、AI 值班员、移动端适配等）单列在 <b>YS04 发散功能申报单</b>，逐项带操作步骤与测试证据，此处不重复计分。</p>
+
+<h2>七、成员贡献</h2>
+<table>
+<thead><tr><th style="width:34px" class="c">代号</th><th style="width:74px">姓名</th><th style="width:96px">主责</th><th>实际交付</th><th style="width:70px">复核对象</th></tr></thead>
+<tbody>
+<tr><td class="c">L</td><td><b>黄杰</b>（组长）</td><td>统筹与集成</td><td>范围与验收口径、字段与接口定义、工程骨架与启动脚本、版本合并与打包、数据关系图、汇报提纲、最终版冻结</td><td>A/C/D 与总方案一致性</td></tr>
+<tr><td class="c">A</td><td><b>王燕斌</b></td><td>知识库与检索</td><td>KB01–KB06 共 7 版本入库（KB02 保留 v1/v2）、正文检索与命中片段、版本与来源标注、四份专业资料（SPHERE/CHS）入库、检索质量记录</td><td>D（AI 引用与版本）</td></tr>
+<tr><td class="c">B</td><td><b>陈晨</b></td><td>功能与界面</td><td>总览、任务中心、项目详情、导航与错误提示、统一视觉（字级/间距/状态色）、空态/加载/失败三态、<b>移动端卡片化适配</b></td><td>C（物资与知识页面交互）</td></tr>
+<tr><td class="c">C</td><td><b>栢涵</b></td><td>物资与数据</td><td>物资台账（M01–M10）、导入去重与冲突提示、批次报告、数据字典与清理说明、借出/归还与待检单列</td><td>B（任务与日报数据口径）</td></tr>
+<tr><td class="c">D</td><td><b>毛佳义</b></td><td>AI 与日志</td><td>工作日志（草稿/已发送）、选材任务包、真实调用 WorkBuddy、导回校验与人工采纳、周报汇总</td><td>L（设计说明与 AI 事实）</td></tr>
+<tr><td class="c">E</td><td><b>张洋</b></td><td>测试与交付</td><td>用例 U01–U24 执行与记录、重启与恢复验证、跨角色试用、界面截图取证、交接说明、缺陷闭环跟踪</td><td>全员必做项与缺陷闭环</td></tr>
+</tbody>
+</table>
+<p class="mini">记录口径：每人每天至少两条"有输入、输出和人工检查结果"的 WorkBuddy 操作记录；合并前先备份并记录谁改了什么、谁复核（见 08_数据备份 与 YS03 复核人列）。</p>
+
+<h2>八、限制与适用边界（照实写）</h2>
+<ul>
+<li><b>不是实时协同系统</b>：两个人同时改同一条记录，最后写入者生效；靠 diff 合并与操作痕迹追溯，不做冲突弹窗。</li>
+<li><b>照片按上传者归属</b>：云端存储的安全模型是"全队可读、仅上传者可删"。别人传错照片，需要本人或管理员在云端清理。</li>
+<li><b>短信验证码受平台每日限额</b>：注册高峰可能触发限流，此时可用"演示账号浏览"入口完成评审，或改用密码登录。</li>
+<li><b>AI 环节依赖 WorkBuddy 本机应用</b>：任务包需要人工在 WorkBuddy 中执行并导回，系统不做后台自动调用。</li>
+<li><b>规模假设</b>：按一支队（数十人、千级记录）设计。十万级数据需要换索引与分页策略，当前未做。</li>
+</ul>
+
+<div class="foot"><span>方片组 · YS01 设计思路与功能介绍 · v3.1 冻结版</span><span>2026-11-03</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>登录 · 救援机构 AI 工作台</title>
+<style>
+  :root{
+    --orange:#F2620F; --orange2:#FF8A3D; --orange-soft:#FFF1E6; --orange-line:#F4CDB2;
+    --ink:#1E1714; --ink2:#3A2F29; --body:#4A4038; --sub:#8A7B70;
+    --paper:#FAF6F1; --card:#FFFFFF; --line:#EDE4DA;
+    --jade:#0E7C6F; --jade-soft:#E9F5F2; --red:#B23A28;
+    --r:18px;
+    --shadow:0 1px 2px rgba(30,23,20,.04),0 20px 44px -30px rgba(30,23,20,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    color:var(--body); background:var(--paper); -webkit-font-smoothing:antialiased;
+  }
+  .stage{display:grid;grid-template-columns:minmax(340px,43%) 1fr;min-height:100vh}
+
+  /* ---------------- 左：品牌面板 ---------------- */
+  .brand{
+    position:relative; overflow:hidden; color:#F4EDE7; padding:46px 46px 34px;
+    display:flex; flex-direction:column;
+    background:
+      radial-gradient(700px 400px at 6% -6%, rgba(242,98,15,.32), rgba(242,98,15,0) 62%),
+      radial-gradient(560px 380px at 104% 104%, rgba(14,124,111,.24), rgba(14,124,111,0) 58%),
+      var(--ink);
+  }
+  .brand::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.6;
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 1px, rgba(255,255,255,0) 1px 9px);
+  }
+  .brand>*{position:relative; z-index:1}
+  .idtop{display:flex; align-items:center; gap:12px}
+  .mark{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-size:19px;font-weight:800;color:#fff;letter-spacing:0;
+    background:linear-gradient(150deg,var(--orange2),var(--orange));
+    box-shadow:0 10px 22px -12px rgba(242,98,15,.95), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .idtop b{display:block;font-size:14.5px;font-weight:600;color:#fff;letter-spacing:.4px}
+  .idtop span{display:block;font-size:10px;letter-spacing:2.4px;color:#9C8B7E;margin-top:3px}
+  .hero{margin-top:auto; padding-top:52px}
+  .hero .kicker{
+    font-size:10.5px;letter-spacing:2.6px;color:var(--orange2);font-weight:700;
+    display:flex;align-items:center;gap:9px;
+  }
+  .hero .kicker::before{content:"";width:24px;height:2px;background:var(--orange);border-radius:2px}
+  .hero h1{font-size:33px;line-height:1.3;color:#fff;font-weight:700;letter-spacing:-.4px;margin:14px 0 12px}
+  .hero h1 em{font-style:normal;color:var(--orange2)}
+  .hero .org{font-size:13px;color:#B9A99C;letter-spacing:.3px}
+  .feats{margin-top:34px;display:grid;gap:16px}
+  .feats .f{display:grid;grid-template-columns:26px 1fr;gap:11px;align-items:start}
+  .feats .f i{
+    font-style:normal;font-family:Consolas,monospace;font-size:10.5px;color:var(--orange2);
+    border:1px solid rgba(242,98,15,.42);border-radius:6px;height:20px;display:grid;place-items:center;
+    background:rgba(242,98,15,.12);
+  }
+  .feats .f b{display:block;font-size:12.5px;color:#F1E7DF;font-weight:600;margin-bottom:3px}
+  .feats .f span{display:block;font-size:11.5px;line-height:1.65;color:#A29285}
+  .bmeta{margin-top:auto;padding-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+  .bmeta .t{
+    font-size:10px;letter-spacing:.5px;padding:4px 9px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);color:#C9B9AC;
+  }
+
+  /* ---------------- 右：登录面板 ---------------- */
+  .panel{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:48px 28px 32px; position:relative;
+    background:
+      radial-gradient(720px 340px at 88% -12%, #FFE9D8 0%, rgba(255,233,216,0) 60%),
+      radial-gradient(600px 340px at 8% 108%, #E9F5F2 0%, rgba(233,245,242,0) 58%),
+      var(--paper);
+  }
+  .card{
+    width:100%; max-width:432px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r); box-shadow:var(--shadow); padding:30px 30px 24px;
+  }
+  .cttl{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+  .csub{font-size:12px;line-height:1.7;color:var(--sub);margin-top:7px}
+
+  .signed{
+    display:none; align-items:flex-start; gap:10px; margin-top:16px; padding:11px 13px;
+    border:1px solid var(--orange-line); background:var(--orange-soft); border-radius:11px;
+    font-size:11.5px; line-height:1.6; color:#8A4A18;
+  }
+  .signed.on{display:flex}
+  .signed .k{font-weight:700;color:#6E3A12}
+  .signed a{color:var(--red);text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer;white-space:nowrap}
+
+  .fld{margin-top:16px}
+  .fld label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:6px;letter-spacing:.2px}
+  .fld input{
+    width:100%; height:46px; border:1px solid #E2D8CD; border-radius:11px; background:#FDFBF9;
+    padding:0 14px; font-size:14px; color:var(--ink); font-family:inherit; transition:.16s;
+  }
+  .fld input::placeholder{color:#B6A79B}
+  .fld input:focus{
+    outline:none; border-color:var(--orange); background:#fff;
+    box-shadow:0 0 0 3.5px rgba(242,98,15,.11);
+  }
+  /* v1.4：密码可见切换 */
+  .pwdwrap{position:relative;display:flex;align-items:center}
+  .pwdwrap input{padding-right:58px}
+  .pwdwrap .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid #E2D8CD;
+    background:#FFFDFA;border-radius:7px;padding:4px 9px;font-size:11px;color:#8B7565;cursor:pointer;font-family:inherit;line-height:1.3}
+  .pwdwrap .eye:hover{color:var(--orange);border-color:rgba(242,98,15,.4)}
+
+  .seg{margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
+    background:#F4EEE7; border:1px solid #EBE1D6; border-radius:11px; padding:4px}
+  .seg button{
+    height:32px; border:0; border-radius:8px; background:transparent; cursor:pointer;
+    font-family:inherit; font-size:11.5px; color:var(--sub); letter-spacing:.2px; transition:.15s;
+  }
+  .seg button:hover{color:var(--ink2)}
+  .seg button.on{background:#fff; color:var(--orange); font-weight:700; box-shadow:0 1px 3px rgba(30,23,20,.10)}
+  .hint{margin-top:9px;font-size:11px;line-height:1.6;color:var(--sub);min-height:17px}
+  .hint b{color:var(--ink2);font-weight:600}
+
+  .msg{display:none;margin-top:13px;padding:9px 12px;border-radius:9px;font-size:11.5px;line-height:1.6}
+  .msg.on{display:block}
+  .msg.err{background:#FDF0ED;border:1px solid #F2C9C0;color:var(--red)}
+  .msg.warn{background:#FFF7E8;border:1px solid #F0DDB4;color:#8A6316}
+  .msg.ok{background:var(--jade-soft);border:1px solid #BFE0D9;color:#0B6459}
+
+  .btn{
+    width:100%; height:48px; margin-top:18px; border:0; border-radius:12px; cursor:pointer;
+    font-family:inherit; font-size:14px; font-weight:600; letter-spacing:2px; color:#fff;
+    background:linear-gradient(135deg,var(--orange2),var(--orange));
+    box-shadow:0 10px 22px -14px rgba(242,98,15,1), inset 0 1px 0 rgba(255,255,255,.24);
+    transition:.16s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 26px -14px rgba(242,98,15,1), inset 0 1px 0 rgba(255,255,255,.24)}
+  .btn:active{transform:translateY(0)}
+
+  .demo{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+  .demo .lb{font-size:10px;letter-spacing:1.6px;color:#A7602B;font-weight:700}
+  .demo .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .demo button{
+    text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:8px 11px;cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .demo button:hover{border-color:var(--orange-line);background:var(--orange-soft)}
+  .demo button b{display:block;font-size:12px;color:var(--ink);font-weight:600}
+  .demo button span{display:block;font-size:10.5px;color:var(--sub);margin-top:2px}
+
+  .alt{margin-top:16px;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sub)}
+  .alt a{color:var(--orange);text-decoration:none;font-weight:600}
+  .alt a:hover{border-bottom:1px solid currentColor}
+  .alt .dot{color:#D8CCC0}
+
+  .pfoot{margin-top:22px;text-align:center;font-size:10.5px;color:#A2948A;line-height:1.9}
+  .pfoot b{color:#7E6E62;font-weight:600}
+
+  /* 访问码缺失提示（公网下链接不完整时） */
+  .nosc{display:none;margin-top:14px;padding:10px 13px;border:1px solid #F0DDB4;background:#FFF7E8;
+    border-radius:11px;font-size:11.5px;line-height:1.7;color:#8A6316;text-align:left}
+  .nosc.on{display:block}
+
+  @media (max-width:980px){
+    .stage{grid-template-columns:1fr}
+    .brand{padding:20px 20px 16px}
+    .hero{padding-top:14px}
+    .hero .kicker{font-size:9.5px;letter-spacing:2px}
+    .hero h1{font-size:21px;margin:9px 0 6px}
+    .hero .org{font-size:11px;margin-top:2px}
+    .feats{display:none}
+    .bmeta{display:none}
+    .idtop b{font-size:13.5px}
+    .idtop span{font-size:8.5px}
+    .mark{width:34px;height:34px;font-size:16px}
+    .panel{padding:16px 14px 26px}
+    .card{padding:22px 18px 18px;border-radius:15px}
+    .cttl{font-size:17px}
+    .csub{font-size:11.5px;margin-top:5px}
+    /* 16px 起 iOS 聚焦不放大页面 */
+    .fld input{font-size:16px;height:44px}
+    .fld{margin-top:13px}
+    .seg{margin-top:14px}
+    .seg button{white-space:nowrap}
+    .hint{margin-top:7px}
+    .btn{height:46px;margin-top:15px}
+    .demo{margin-top:16px;padding-top:14px}
+    .demo .row{grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+    .demo button{padding:7px 10px}
+    .alt{flex-wrap:wrap;justify-content:center;row-gap:4px;margin-top:13px;text-align:center}
+    .alt a,.alt>span{white-space:nowrap}
+    .pfoot{margin-top:16px;font-size:10px}
+  }
+  @media (max-width:360px){
+    .seg button{font-size:10.5px;letter-spacing:0}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <aside class="brand">
+    <div class="idtop">
+      <span class="mark">救</span>
+      <div>
+        <b>救援机构 AI 工作台</b>
+        <span>RESCUE OPS WORKBENCH</span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">统一入口 · 已上云</div>
+      <h1>一个账号<br><em>两台工作台</em></h1>
+      <div class="org">毕节市蓝天救援队 · 方片组</div>
+      <div class="feats">
+        <div class="f"><i>01</i><div><b>前台工作台</b><span>任务、项目、知识库、物资与日志，界面随角色自动裁剪</span></div></div>
+        <div class="f"><i>02</i><div><b>后台管理端</b><span>账号审核、角色权限、备份恢复与审计痕迹</span></div></div>
+        <div class="f"><i>03</i><div><b>全队一份数据</b><span>云端保存，换手机、换电脑都看到同一份队务数据；后台审核通过前台即可登录</span></div></div>
+      </div>
+    </div>
+
+    <div class="bmeta">
+      <span class="t">前台 v3.0</span>
+      <span class="t">后台 v3.0</span>
+      <span class="t">入口 v2.0</span>
+      <span class="t">云端持久化 · 照片可跨设备</span>
+    </div>
+  </aside>
+
+  <main class="panel">
+    <div class="card">
+      <div class="cttl">选择要进入的工作台</div>
+      <div class="csub">登录在各自页面内完成：<b>手机号 + 密码</b>为主，也可用<b>短信验证码</b>登录。系统按你的角色决定能不能进后台。</div>
+
+      <div class="signed" id="signed">
+        <div id="signedtxt"></div>
+      </div>
+
+      <div class="demo">
+        <div class="lb">两端入口</div>
+        <div class="row">
+          <button type="button" onclick="go('index.html')"><b>前台工作台</b><span>任务 / 项目 / 知识库 / 物资 / 日志</span></button>
+          <button type="button" onclick="go('admin/admin.html')"><b>管理后台</b><span>账号审核 / 角色权限 / 备份痕迹</span></button>
+        </div>
+      </div>
+
+      <div class="demo" style="border-top:none;padding-top:12px;margin-top:6px">
+        <div class="lb">新队员</div>
+        <div class="row">
+          <button type="button" onclick="go('index.html?mode=reg')"><b>申请入队</b><span>凭邀请码自助注册，等审核通过</span></button>
+          <button type="button" onclick="go('share.html')"><b>分享 / 二维码</b><span>把入口发给队友</span></button>
+        </div>
+      </div>
+
+      <div class="msg warn on" id="msg" style="display:none"></div>
+
+      <div class="alt">
+        <span>忘记密码：登录页选「验证码登录」，登录后在「我的 → 修改密码」自助重设</span>
+      </div>
+    </div>
+
+    <div class="pfoot">
+      邀请码 <b id="ivcode">FD-2026</b> · 注册后由队务干事在后台审核开通<br>
+      数据存于云端（WorkBuddy 云数据库 + 对象存储），本机只缓存；换设备登录即可看到同一份队务数据
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+/* ============================================================
+   统一入口 v2.0（v3.0 上云后重写）
+   - 本页不再收密码：认证发生在 index.html / admin/admin.html
+   - 只做两件事：① 把 sharecode 带进跳转链接 ② 读云端会话，显示「已登录」
+   ============================================================ */
+const CLOUD_CFG = {
+  endpoint: "https://rescue-team-workbench.app.workbuddy.host",
+  oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+  publishableKey: "wbpk_NUb0oX5HZSE1khp0oiDKJi_HFzNeKpVRFMbklxGQPE97cPlFpCweDsw"
+};
+const QS = new URLSearchParams(location.search);
+const SC = QS.get("sharecode") || "";
+function go(u) {
+  const url = SC ? u + (u.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + encodeURIComponent(SC) : u;
+  location.href = url;
+}
+
+/* 缺访问码提示（公网） */
+(function(){
+  const file = location.protocol === "file:";
+  const local = /^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+  if (!file && !local && !SC) {
+    const m = document.getElementById("msg");
+    m.textContent = "⚠️ 链接可能不完整：缺少访问码（sharecode）。公网请用完整链接或扫二维码进入；局域网 / 本机地址不受影响。";
+    m.style.display = "block";
+  }
+})();
+
+/* 云端会话 → 「已登录」提示 */
+(async function(){
+  const box = document.getElementById("signed"), txt = document.getElementById("signedtxt");
+  if (typeof WorkBuddyCloud === "undefined") {
+    txt.innerHTML = "云组件未加载（需联网打开页面）；仍可点上面入口，但登录会失败。";
+    box.classList.add("on"); return;
+  }
+  try {
+    const cloud = WorkBuddyCloud.createWorkBuddyCloud(CLOUD_CFG);
+    const { data: sess } = await cloud.auth.getSession();
+    if (!sess || !sess.user) { box.classList.remove("on"); return; }
+    const who = sess.user.phone || sess.user.name || "已登录账号";
+    txt.innerHTML = "当前已登录：<span class='k'>" + who + "</span> · " +
+      "<a onclick=\"cloudSignOut()\">退出</a>";
+    box.classList.add("on");
+    window.__cloud = cloud;
+  } catch (e) { box.classList.remove("on"); }
+})();
+async function cloudSignOut() {
+  try { await window.__cloud.auth.signOut(); } catch (e) { }
+  try { localStorage.removeItem("fp_proto_user"); localStorage.removeItem("fp_admin_user"); } catch (e) { }
+  location.reload();
+}
+
+/* 注册页邀请码：从云端配置里读不到就保留默认展示 */
+try {
+  const raw = localStorage.getItem("fp_proto_v2");
+  if (raw) { const c = JSON.parse(raw).config; if (c && c.invite) document.getElementById("ivcode").textContent = c.invite; }
+} catch (e) { }
+</script>
+</body>
+</html>

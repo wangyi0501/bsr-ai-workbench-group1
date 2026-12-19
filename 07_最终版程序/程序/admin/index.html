@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>后台管理端 · 正在进入</title>
+<script>
+/* 目录入口页：静态服务器访问 /admin/ 时先落到这里，再转到真正的后台页面。
+   保留 ?sharecode= 等查询参数，避免公网网关拦截。 */
+(function(){
+  var q = location.search || "";
+  var h = location.hash || "";
+  location.replace("admin.html" + q + h);
+})();
+</script>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;background:#F7F4EF;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1E1714}
+  .b{text-align:center;font-size:13px;line-height:2}
+  a{color:#B23A28;text-decoration:none;border-bottom:1px solid rgba(178,58,40,.35)}
+</style>
+</head>
+<body>
+<div class="b">
+  正在进入后台管理端…<br>
+  <a href="admin.html" id="manual">若没有自动跳转，点这里</a>
+</div>
+<script>
+  document.getElementById("manual").href = "admin.html" + (location.search || "");
+</script>
+</body>
+</html>

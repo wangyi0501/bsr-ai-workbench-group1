@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方片组 · 救援机构 AI 工作台 — 后台管理 v3.1</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="gate">
+
+<!-- 登录门禁（未登录时全屏，登录后隐藏） -->
+<div id="gate"></div>
+
+<!-- 顶栏 -->
+<div class="topbar">
+  <span class="brandmark">救</span>
+  <span class="logo">救援机构 AI 工作台</span>
+  <span class="split"></span>
+  <span class="mod">后台管理 / <b id="crumb" style="color:#E8E8E2;font-weight:600">工作台</b></span>
+  <span class="ver accent">后台 v3.1</span>
+  <span class="ver">SRS v1.4.0 · FR-01～11</span>
+  <span class="spacer"></span>
+  <span class="who">身份
+    <span class="whochip" id="whochip" title="当前登录身份"></span>
+    <select id="whosel" onchange="setWho(this.value)" title="痕迹记录人"></select>
+  </span>
+  <span class="dsel">演示日期 <select id="dsel" onchange="setDemoDate(this.value)"></select></span>
+  <a class="golink" onclick="adminLogout()" title="退出当前登录">退出</a>
+  <a class="golink" href="../login.html" title="返回统一登录入口">入口</a>
+  <a class="golink" href="../index.html" target="_blank" title="打开前台小程序原型">前台</a>
+  <a class="golink" href="../share.html" target="_blank" title="分享页：链接 + 二维码">分享</a>
+</div>
+
+<!-- 侧栏 -->
+<aside class="sidebar" id="nav"></aside>
+
+<!-- 主区 -->
+<main class="main">
+  <div class="wrap" id="view"></div>
+</main>
+
+<!-- 抽屉 -->
+<div id="mask"></div>
+<div class="drawer" id="drawer"></div>
+
+<!-- 确认框 -->
+<div id="dlg"></div>
+
+<!-- 轻提示 -->
+<div id="toast"></div>
+
+<!-- v1.4：浮动功能键 —— 返回上一页 / 回到顶部 -->
+<div class="fabcol" id="fabcol">
+  <button class="fab" id="fabback" title="返回上一页" onclick="history.back()">‹</button>
+  <button class="fab" id="fabtop" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌃</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="../cloudsync.js?v=312"></script>
+<script src="js/core.js?v=311"></script>
+<script src="js/views.js?v=311"></script>
+<script src="js/views2.js?v=311"></script>
+<script src="js/views4.js?v=311"></script>
+<script src="js/views3.js?v=311"></script>
+<script>boot();</script>
+</body>
+</html>

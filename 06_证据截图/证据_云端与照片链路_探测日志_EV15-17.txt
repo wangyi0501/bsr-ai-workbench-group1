@@ -1,0 +1,12 @@
+探测时间 = 2026/11/3 10:28:25
+被测版本 = 前台 v3.1 / 后台 v3.1（本地 127.0.0.1:4180，与线上同一份代码）
+[EV-15] 前台 cloudInit = function
+[EV-15] 云端 SDK 加载 = object
+[EV-15] 未登录读 wb_records（RLS 应 0 行） = {"n":0,"err":"none"}
+[EV-15] 未登录读 wb_members（RLS 应 0 行） = {"n":0,"err":"none"}
+[EV-15] 未登录会话 = {"user":"无"}
+[EV-16] 后台登录门 = 已渲染（管理员登录）
+[EV-16] 后台未登录读 wb_records = 0 行
+[EV-17] 存储路径生成-合法 = shared/u123/photos/borrow/a.jpg
+[EV-17] 存储路径校验-非法路径(应抛错/空) = 已拦截: Storage path traversal is not allowed.
+[EV-17] 照片签名-未登录(应返回空，不发地址) = 

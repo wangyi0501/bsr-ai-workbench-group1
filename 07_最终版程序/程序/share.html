@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方片组 · AI 工作台（云端版 v3.1）分享页</title>
+<style>
+  :root{
+    --orange:#F2620F; --orange2:#FF8A3D; --orange-soft:#FFF1E6; --orange-line:#F6D3BB;
+    --ink:#1E1714; --ink2:#3A2F29; --body:#4A4038; --sub:#8A7B70;
+    --paper:#FAF6F1; --card:#FFFFFF; --line:#EDE4DA;
+    --jade:#0E7C6F; --jade-soft:#E9F5F2;
+    --r:16px;
+    --shadow:0 1px 2px rgba(30,23,20,.04),0 12px 28px -22px rgba(30,23,20,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 420px at 12% -10%, #FFE7D3 0%, rgba(255,231,211,0) 62%),
+      radial-gradient(700px 380px at 96% 0%, #E7F4F1 0%, rgba(231,244,241,0) 58%),
+      var(--paper);
+    color:var(--body); min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .bar{
+    background:var(--ink); color:#fff; display:flex; align-items:center; gap:12px;
+    padding:0 26px; height:58px; position:relative; overflow:hidden;
+  }
+  .bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:linear-gradient(90deg,var(--orange),var(--orange2) 45%,rgba(242,98,15,0) 92%);}
+  .brand{width:28px;height:28px;border-radius:8px;background:linear-gradient(150deg,var(--orange2),var(--orange));
+    display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;box-shadow:0 6px 14px -8px rgba(242,98,15,.9);}
+  .bar h1{font-size:15px;font-weight:600;letter-spacing:.3px}
+  .bar .sub{font-size:11.5px;color:#B9A99C;margin-left:4px}
+  .bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .tag{font-size:10.5px;letter-spacing:.6px;padding:4px 9px;border-radius:999px;
+    background:rgba(255,255,255,.09);color:#E8DBD2;border:1px solid rgba(255,255,255,.12)}
+  .tag.hot{background:rgba(242,98,15,.18);border-color:rgba(242,98,15,.45);color:#FFC29B}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:38px 24px 56px}
+  .kicker{font-size:11px;letter-spacing:2.2px;color:var(--orange);font-weight:700;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--orange);border-radius:2px}
+  h2.hero{font-size:31px;line-height:1.25;color:var(--ink);margin:10px 0 10px;letter-spacing:-.4px;font-weight:700}
+  h2.hero em{font-style:normal;color:var(--orange)}
+  .lead{font-size:13.5px;line-height:1.9;color:var(--body);max-width:660px}
+
+  .grid{display:grid;grid-template-columns:376px 1fr;gap:18px;margin-top:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);position:relative}
+  .card .hd{display:flex;align-items:center;gap:9px;padding:16px 18px 0}
+  .card .hd .dot{width:3px;height:14px;border-radius:2px;background:var(--orange)}
+  .card .hd b{font-size:13px;color:var(--ink);font-weight:700;letter-spacing:.2px}
+  .card .hd span{font-size:10.5px;color:var(--sub);margin-left:auto;letter-spacing:.4px}
+
+  /* 左：二维码 */
+  .qr{padding:20px 18px 18px;text-align:center}
+  .qr .frame{border:1px solid var(--orange-line);border-radius:14px;padding:14px;background:
+    linear-gradient(180deg,#FFFDFB,#FFF7F1);display:inline-block;position:relative}
+  .qr .frame::before,.qr .frame::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--orange);border-radius:4px}
+  .qr .frame::before{left:-3px;top:-3px;border-right:0;border-bottom:0}
+  .qr .frame::after{right:-3px;bottom:-3px;border-left:0;border-top:0}
+  .qr img{display:block;width:206px;height:206px}
+  .qr .scan{margin-top:12px;font-size:12px;color:var(--sub);letter-spacing:.3px}
+  .qr .scan b{color:var(--ink);font-weight:600}
+
+  .linkbox{margin-top:16px;border:1px dashed var(--orange-line);background:var(--orange-soft);border-radius:12px;padding:11px 12px;text-align:left}
+  .linkbox .lbl{font-size:10px;letter-spacing:1.2px;color:#A7602B;font-weight:700}
+  .linkbox .url{font-family:Consolas,"Bahnschrift",monospace;font-size:13.5px;color:var(--ink);
+    margin-top:5px;word-break:break-all;line-height:1.5;user-select:all}
+  .copy{margin-top:9px;width:100%;border:0;border-radius:9px;height:36px;cursor:pointer;
+    background:linear-gradient(180deg,var(--orange2),var(--orange));color:#fff;font-size:12.5px;font-weight:600;
+    letter-spacing:.4px;box-shadow:0 8px 18px -12px rgba(242,98,15,.95);transition:.18s;font-family:inherit}
+  .copy:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .copy:active{transform:translateY(0)}
+  .copy.ok{background:linear-gradient(180deg,#149C8B,var(--jade));box-shadow:0 8px 18px -12px rgba(14,124,111,.9)}
+
+  /* 右：入口 + 动线 */
+  .right-col{display:flex;flex-direction:column;gap:18px}
+  .entries{padding:6px 18px 16px}
+  .row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0;padding-bottom:4px}
+  .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:0 0 32px;font-size:14px}
+  .ico.o{background:var(--orange-soft);color:var(--orange);border:1px solid var(--orange-line)}
+  .ico.j{background:var(--jade-soft);color:var(--jade);border:1px solid #C9E6E0}
+  .ico.k{background:#F3EFEA;color:var(--ink2);border:1px solid #E3D9CE}
+  .row .t{flex:1;min-width:0}
+  .row .t b{display:block;font-size:12.8px;color:var(--ink);font-weight:600;margin-bottom:3px}
+  .row .t code{font-family:Consolas,monospace;font-size:12px;color:var(--orange);background:#FFF6EF;
+    border:1px solid #F7E0CE;border-radius:5px;padding:1.5px 6px;word-break:break-all}
+  .row .t p{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:4px}
+  .row .t .plain{font-family:inherit;font-size:12px;color:var(--ink2);background:#F7F3EE;border-color:#E8DED3}
+
+  .flow{padding:4px 18px 18px}
+  .step{display:flex;gap:12px;padding:11px 0;position:relative}
+  .step:not(:last-child)::before{content:"";position:absolute;left:13px;top:36px;bottom:-1px;width:1px;
+    background:linear-gradient(180deg,var(--orange-line),rgba(246,211,187,.2))}
+  .num{width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:#fff;border:1px solid var(--orange-line);
+    color:var(--orange);font-size:11.5px;font-weight:700;display:grid;place-items:center;
+    font-family:"Bahnschrift",Consolas,monospace;z-index:1}
+  .step:first-child .num{background:linear-gradient(150deg,var(--orange2),var(--orange));color:#fff;border-color:transparent}
+  .step .c b{display:block;font-size:12.8px;color:var(--ink);font-weight:600;margin-bottom:3px}
+  .step .c p{font-size:11.6px;color:var(--sub);line-height:1.75}
+  .step .c p b{display:inline;color:var(--orange);font-weight:600}
+
+  /* 底部提示 */
+  .notes{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .note{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:13px;padding:14px 15px}
+  .note .h{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:.3px}
+  .note .h i{width:6px;height:6px;border-radius:50%;background:var(--orange);font-style:normal}
+  .note.j .h i{background:var(--jade)}
+  .note.k .h i{background:var(--ink2)}
+  .note p{font-size:11.6px;line-height:1.85;color:var(--sub);margin-top:7px}
+  .note p b{color:var(--ink2);font-weight:600}
+
+  footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;gap:10px;align-items:center;font-size:11px;color:#A2938A;letter-spacing:.3px;flex-wrap:wrap}
+  footer .sep{color:#D8CCC1}
+  footer .v{color:var(--orange);font-weight:600}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .notes{grid-template-columns:1fr}
+    h2.hero{font-size:25px}
+    .wrap{padding:26px 16px 44px}
+    .bar{padding:0 14px;height:54px;gap:9px}
+    .bar h1{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+    .bar .right{margin-left:0;flex:0 0 auto}
+    .card .hd span{white-space:nowrap}
+    .bar .sub{display:none}
+    .bar .tag:not(.hot){display:none}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand">救</div>
+  <h1>方片组 · 救援机构 AI 工作台</h1>
+  <span class="sub">/ 交互原型分享页</span>
+  <div class="right">
+    <span class="tag hot">前台 v3.1 · 后台 v3.1 · 入口 v2.0</span>
+    <span class="tag">依据 SRS v1.4.0 · FR-01～11</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kicker">Share · 公网 + 局域网双通道</div>
+  <h2 class="hero">把入口发给组员，<em>登录就能用</em></h2>
+  <p class="lead">推荐发「统一登录入口」：一个账号，系统按角色自动送进前台工作台或后台管理端。公网链接随时随地可开；同一条局域网内也可用本机地址直连。队务数据存在云端共享一份，多人同时用看到的是同一套数据。</p>
+
+  <div class="grid">
+    <!-- 左：二维码 + 链接 -->
+    <div class="card">
+      <div class="hd"><span class="dot"></span><b>扫码打开</b><span>手机 / 平板</span></div>
+      <div class="qr">
+        <div class="frame"><img src="share_qr.svg" alt="扫码打开原型"></div>
+        <div class="scan">公网链接，任何网络下用 <b>相机 / 微信扫一扫</b></div>
+
+        <div class="linkbox">
+          <div class="lbl">统一登录入口（推荐发给全员）</div>
+          <div class="url" id="url">https://rescue-team-workbench.app.workbuddy.host/login.html?sharecode=BVRFFXH7R5</div>
+          <button class="copy" id="copyBtn" onclick="copyLink()">复制链接发给组员</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：入口 + 演示动线 -->
+    <div class="right-col">
+      <div class="card">
+        <div class="hd"><span class="dot"></span><b>六个入口</b><span>按场景选择</span></div>
+        <div class="entries">
+          <div class="row">
+            <div class="ico o">◉</div>
+            <div class="t"><b>统一登录入口（推荐 · 发给全员）</b>
+              <code>https://rescue-team-workbench.app.workbuddy.host/login.html?sharecode=BVRFFXH7R5</code>
+              <p>公网可访问。输入账号密码后按角色自动分流：超管 / 队长 / 库管 → 后台，其余 → 前台。</p></div>
+          </div>
+          <div class="row">
+            <div class="ico o">▦</div>
+            <div class="t"><b>前台工作台（公网）</b>
+              <code>https://rescue-team-workbench.app.workbuddy.host/index.html?sharecode=BVRFFXH7R5</code>
+              <p>组员日常访问：任务 / 项目 / 知识 / 物资 / 日志，界面随角色自动裁剪。</p></div>
+          </div>
+          <div class="row">
+            <div class="ico j">◈</div>
+            <div class="t"><b>后台管理端（公网）</b>
+              <code>https://rescue-team-workbench.app.workbuddy.host/admin/?sharecode=BVRFFXH7R5</code>
+              <p>账号审核 / 角色权限 / 备份 / 审计痕迹，与前台数据实时互通。</p></div>
+          </div>
+          <div class="row">
+            <div class="ico j">⌂</div>
+            <div class="t"><b>局域网直连</b>
+              <code>http://172.16.10.70:4180/</code>
+              <p>同一 Wi-Fi / 网线环境下直连本机，不依赖公网。</p></div>
+          </div>
+          <div class="row">
+            <div class="ico k">◧</div>
+            <div class="t"><b>本机自检</b>
+              <code>http://127.0.0.1:4180/</code>
+              <p>这台机器上直接打开，用于演示前自检与走查。</p></div>
+          </div>
+          <div class="row">
+            <div class="ico k">◨</div>
+            <div class="t"><b>完全离线</b>
+              <code class="plain">桌面 \ 方片组_前端原型 \ index.html</code>
+              <p>双击本地文件即可运行，不依赖网络与服务进程；统一入口为 login.html。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><span class="dot"></span><b>三分钟演示动线</b><span>照着点即可</span></div>
+        <div class="flow">
+          <div class="step"><div class="num">1</div><div class="c"><b>任务流转 · 02 任务中心</b>
+            <p>新建任务（ID 自动建议空号），改状态为<b>完成</b>，回 01 工作总览看完成率实时变化。</p></div></div>
+          <div class="step"><div class="num">2</div><div class="c"><b>知识检索 · 04 知识库</b>
+            <p>搜「借用」命中 KB02，看 <b>v1 历史 / v2 当前</b>双版本；无命中条目如实标「待补充」。</p></div></div>
+          <div class="step"><div class="num">3</div><div class="c"><b>物资借还 · 05 物资台账</b>
+            <p>M03 对讲机已逾期，演示<b>登记借用 → 逾期提醒 → 归还留痕</b>；待检物资单列。</p></div></div>
+          <div class="step"><div class="num">4</div><div class="c"><b>AI 闭环 · 07 整理与周报</b>
+            <p>选材 → 生成任务包 → 导出指令 → 导回校验；点<b>「模拟缺陷输出」</b>演示退回路径。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <div class="h"><i></i>数据在云端，全队共享一份</div>
+      <p>队务数据与照片存在云端（WorkBuddy 云数据库 + 对象存储），换手机、换电脑登录都是同一份；本机只做缓存。需要清空演示数据请走「09 设置与备份 → 清理演示样例」。</p>
+    </div>
+    <div class="note j">
+      <div class="h"><i></i>演示日期可切换</div>
+      <p>顶栏「演示日期」切到 <b>10-28</b>，逾期与今日待办更符合演示口径，切换动作本身会写入操作痕迹。</p>
+    </div>
+    <div class="note k">
+      <div class="h"><i></i>链接打不开时</div>
+      <p>公网链接请检查网络；局域网地址需与本机同一网段，若服务已停，双击桌面 <b>方片组_前端原型\start.bat</b> 重新开启即可。</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>方片组 · 救援机构 AI 工作台</span><span class="sep">/</span>
+    <span>交互原型 <span class="v">v1.5</span></span><span class="sep">/</span>
+    <span>依据需求规格说明书 <span class="v">v1.2.0</span>（FR-01～11：九大功能区 + 账号与权限）</span><span class="sep">/</span>
+    <span>毕节市蓝天救援队 · 2026-11</span>
+  </footer>
+</div>
+
+<script>
+function copyLink(){
+  const txt = document.getElementById('url').textContent.trim();
+  const btn = document.getElementById('copyBtn');
+  const done = () => { btn.textContent = '✓ 已复制，粘贴到群里即可'; btn.classList.add('ok');
+    setTimeout(()=>{ btn.textContent='复制链接发给组员'; btn.classList.remove('ok'); }, 2400); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent='请手动选中上方地址复制'; }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  else fallback();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>YS05 交付与证据索引 · 方片组</title>
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <h1>YS05 · 交付与证据索引</h1>
+  <div class="sub">救援机构 AI 工作台 · 队务管理工作台｜方片组</div>
+  <div class="meta">
+    <span><b>冻结版本</b> 前台 v3.1 / 后台 v3.1 / 统一入口 v2.0 / 需求规格 v1.4.1</span>
+    <span><b>冻结时间</b> 2026-11-03 10:30（本包内程序与文档同一版本）</span>
+  </div>
+</div>
+
+<div class="lead">
+本文件对应资料编号 <b>YS05</b>：版本、启动入口、数据与备份位置、截图/录屏时间点索引、限制与待修复项、接手方法。目的只有一个——<b>非作者拿到这个包，能在 5 分钟内把系统跑起来并找到每条证据</b>。
+</div>
+
+<h2>一、版本清单（同一冻结版本，拒绝拼凑）</h2>
+<table>
+<thead><tr><th style="width:110px">组件</th><th style="width:70px" class="c">版本</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>前台工作台</td><td class="c"><b>v3.1</b></td><td>index.html + cloudsync.js，九大功能区 + 个人中心 + 待办</td></tr>
+<tr><td>后台管理端</td><td class="c"><b>v3.1</b></td><td>admin/（core/views1–4），账号审核、角色权限、痕迹查询</td></tr>
+<tr><td>统一入口页</td><td class="c"><b>v2.0</b></td><td>login.html，云端会话识别 + 前台/后台分流</td></tr>
+<tr><td>需求规格说明书</td><td class="c"><b>v1.4.1</b></td><td>SRS（PDF 于桌面交付包），功能与数据字典口径来源</td></tr>
+<tr><td>云数据库结构</td><td class="c">—</td><td>wb_records（业务数据，模块+主键+JSON）、wb_members（登录档案）；行级权限；审批走服务端函数 wb_admin_set_member</td></tr>
+</tbody>
+</table>
+<p class="mini">说明、截图、录屏、日志与源码全部对应 v3.1；如后续改动，须整体重打版本并重新截图，不得混用。</p>
+
+<h2>二、启动入口（三种方式，按场景选）</h2>
+<table>
+<thead><tr><th style="width:96px">方式</th><th>入口</th><th style="width:210px">适用场景</th></tr></thead>
+<tbody>
+<tr><td><b>① 在线链接</b></td><td><code>https://rescue-team-workbench.app.workbuddy.host/?sharecode=BVRFFXH7R5</code><br>后台：<code>…/admin/?sharecode=BVRFFXH7R5</code></td><td>评审与日常使用（推荐）；手机电脑同一份数据</td></tr>
+<tr><td><b>② 本机启动</b></td><td>双击 <code>07_最终版程序/start.bat</code> → 自动打开 <code>http://127.0.0.1:4180</code></td><td>无网络环境；本机数据演示</td></tr>
+<tr><td><b>③ 演示模式</b></td><td>入口页底部「以演示账号浏览原型」</td><td>没有短信/账号时走查九大功能；不写入云端</td></tr>
+</tbody>
+</table>
+
+<h2>三、数据与备份位置</h2>
+<table>
+<thead><tr><th style="width:120px">数据</th><th style="width:170px">位置</th><th>备份与恢复方法</th></tr></thead>
+<tbody>
+<tr><td>云端业务数据</td><td>云数据库 wb_records（78 行）+ wb_members（登录档案）</td><td>应用内「设置与备份 → 导出」即得全量 JSON；本包已存 <code>08_数据备份/工作台数据快照_本机_20261103.json</code> 与任务/物资 CSV 各一份；恢复＝按 ID 重导入或整包回灌</td></tr>
+<tr><td>本机演示数据</td><td>浏览器 localStorage（键 <code>fp_proto_v2</code>）</td><td>设置页一键「还原演示数据」（云模式下自动禁用）；换浏览器=新副本</td></tr>
+<tr><td>现场照片</td><td>云端对象存储（按上传人分目录）</td><td>记录中存路径，展示时签发 1 小时地址；上传失败自动回落本机并提示</td></tr>
+<tr><td>知识原文</td><td>分发包 02/05 目录 + 应用内原文路径字段</td><td>随目录整体拷贝即备份；条目上可直接打开原文件</td></tr>
+<tr><td>操作痕迹</td><td>应用内「设置与备份 → 操作痕迹」（追加型）</td><td>随导出一并带走；只增不改</td></tr>
+</tbody>
+</table>
+
+<h2>四、截图证据索引（06_证据截图，拍摄于 2026-11-03，v3.1）</h2>
+<table>
+<thead><tr><th style="width:56px">编号</th><th style="width:250px">文件</th><th>它证明什么 / 看哪里</th></tr></thead>
+<tbody>
+<tr><td>EV-01</td><td>方片组_工作总览_v3.1_EV01_01.png</td><td>总览四要素 + 待确认 + 演示动线；顶栏状态点显示「本机演示」</td></tr>
+<tr><td>EV-02</td><td>方片组_任务中心_v3.1_EV02_01.png</td><td>任务增改查删、负责人/日期/状态/优先级/项目列</td></tr>
+<tr><td>EV-03</td><td>方片组_项目管理_v3.1_EV03_01.png 及 …P-WZ-01详情…02.png</td><td>项目详情四栏关联：任务 3 / 知识 1 / 物资 10 / 日志 2，可互跳</td></tr>
+<tr><td>EV-04</td><td>方片组_知识库_v3.1_EV04_01/02.png</td><td>①列表含版本与原文路径；②搜「先登记」命中 KB02@v2 片段</td></tr>
+<tr><td>EV-05</td><td>方片组_物资台账_v3.1_EV05_01.png；手机端归还弹窗…02.png</td><td>台账十列齐全；归还弹窗借出时间必填、按钮吸底</td></tr>
+<tr><td>EV-06</td><td>方片组_工作日志_v3.1_EV06_01.png</td><td>草稿/已发送两态、证据与问题字段</td></tr>
+<tr><td>EV-07</td><td>方片组_AI整理与周报_v3.1_EV07_01.png</td><td>选材→包 ID→导回校验→采纳全流程界面</td></tr>
+<tr><td>EV-08</td><td>方片组_数据导入_v3.1_EV08_01.png</td><td>CSV 预览、字段检查、冲突提示入口</td></tr>
+<tr><td>EV-09</td><td>方片组_设置与备份_v3.1_EV09_01.png</td><td>备份/恢复/痕迹/权限矩阵入口</td></tr>
+<tr><td>EV-10</td><td>方片组_统一入口_v3.1_EV10_01.png</td><td>前台/后台分流入口页</td></tr>
+<tr><td>EV-11</td><td>方片组_注册入队_v3.1_EV11_01.png</td><td>注册表单与邀请码</td></tr>
+<tr><td>EV-12/13</td><td>（后台两页，见「待补」）</td><td>账号审核列表、角色权限矩阵——需登录后台后按同名规则自截，10 秒/张</td></tr>
+<tr><td>EV-14</td><td>方片组_手机端{总览/任务/物资}_390_v3.1_EV14_0x.png</td><td>390px 宽度三页 0 横向溢出、按钮在屏内</td></tr>
+<tr><td>EV-15~17</td><td>证据_云端与照片链路_探测日志_EV15-17.txt</td><td>未登录读业务数据 0 行（行级权限生效）；后台门禁渲染；存储路径穿越被拦截</td></tr>
+<tr><td>EV-18</td><td>方片组_首页待办推送_v3.1_EV18_01.png</td><td>添加两条待办后首页横幅与提醒卡推送</td></tr>
+<tr><td>EV-19</td><td>方片组_个人中心_v3.1_EV19_01.png</td><td>个人中心（含我的待办面板）</td></tr>
+<tr><td>EV-20</td><td>方片组_AI值班员浮窗_v3.1_EV20_01.png</td><td>AI 值班员抽屉展开</td></tr>
+<tr><td>EV-21</td><td>同 EV-01（顶栏「本机演示」标签）</td><td>演示模式与云端模式互斥可见</td></tr>
+</tbody>
+</table>
+
+<h3>录屏（方片组_最终版_演示.mp4）分段脚本</h3>
+<table>
+<thead><tr><th style="width:80px">时间点</th><th style="width:170px">操作</th><th>解说词要点（录制后按实际时间回填）</th></tr></thead>
+<tbody>
+<tr><td>00:00–00:30</td><td>登录 → 总览</td><td>"角色不同首屏不同；今天要做的和等我的都在首屏"</td></tr>
+<tr><td>00:30–01:10</td><td>改任务状态 → 回总览</td><td>"同一事实只维护一次，计数同步"</td></tr>
+<tr><td>01:10–01:50</td><td>P-WZ-01 详情 → 物资栏</td><td>"项目能穿到物资交接"</td></tr>
+<tr><td>01:50–02:40</td><td>知识库搜「先登记」→ 原文</td><td>"结论回到 KB02 v2 的原文与版本"</td></tr>
+<tr><td>02:40–03:30</td><td>M03 借出 → 归还</td><td>"借还留流水，借出时间必填，变更留痕"</td></tr>
+<tr><td>03:30–04:10</td><td>同一 CSV 导两次</td><td>"重复导入不新增，批次报告说明原因"</td></tr>
+<tr><td>04:10–05:10</td><td>选材 → 包 → 导回 → 采纳</td><td>"AI 只整理，人点头才落库"</td></tr>
+<tr><td>05:10–05:40</td><td>手机宽度走总览/物资</td><td>"队员在现场用手机也顺手"</td></tr>
+</tbody>
+</table>
+<p class="mini">状态：待录制（脚本与操作顺序已定，按上表演示即可一次录成）。录屏完成后按命名规范放本目录并回填实际时间点。</p>
+
+<h2>五、限制与待修复项（照实列出）</h2>
+<table>
+<thead><tr><th style="width:64px" class="c">级别</th><th style="width:200px">事项</th><th>现状与计划</th></tr></thead>
+<tbody>
+<tr><td class="c"><span class="tag part">已知限制</span></td><td>检索为关键词匹配</td><td>未做语义检索；可通过分词与同义词表改善，列入扩展</td></tr>
+<tr><td class="c"><span class="tag part">已知限制</span></td><td>导入仅支持 CSV</td><td>Excel 需另存为 CSV；直读 xlsx 列入扩展</td></tr>
+<tr><td class="c"><span class="tag part">已知限制</span></td><td>并发写最后写入者生效</td><td>有 diff 与痕迹兜底；冲突提示 UI 列入扩展</td></tr>
+<tr><td class="c"><span class="tag part">已知限制</span></td><td>照片删除权限归上传者</td><td>平台存储安全模型；传错需上传人本人清理</td></tr>
+<tr><td class="c"><span class="tag no">待补</span></td><td>U02 真机短信端到端</td><td>张洋用本人号码补测一次并截图</td></tr>
+<tr><td class="c"><span class="tag no">待补</span></td><td>U25 跨设备照片可见性</td><td>需第二台设备现场配合验证</td></tr>
+<tr><td class="c"><span class="tag no">待补</span></td><td>EV-12/13 后台两张截图</td><td>超管登录后台自截，按命名规范入目录</td></tr>
+<tr><td class="c"><span class="tag no">待录</span></td><td>最终版演示录屏</td><td>按第四节脚本一次录成，回填时间点</td></tr>
+</tbody>
+</table>
+
+<h2>六、接手方法（给非作者）</h2>
+<ol>
+<li><b>跑起来</b>：双击 <code>07_最终版程序/start.bat</code>，浏览器自动打开；或直接用第二节在线链接。</li>
+<li><b>登录</b>：演示模式直接看；正式账号用手机号 + 密码（或验证码）。</li>
+<li><b>看数据</b>：所有业务数据在对应模块；口径见《需求规格说明书 v1.4.1》数据字典。</li>
+<li><b>改代码</b>：index.html 单文件主体 + cloudsync.js 云端层 + admin/ 后台；改完统一升版本号并整体回归。</li>
+<li><b>出问题先看痕迹</b>：设置与备份 → 操作痕迹；每条写操作可追溯到人。</li>
+<li><b>备份习惯</b>：改动前先「导出」全量 JSON；恢复走「独立目录恢复」流程，不动原数据。</li>
+</ol>
+
+<div class="foot"><span>方片组 · YS05 交付与证据索引 · v3.1</span><span>2026-11-03</span></div>
+</div>
+</body>
+</html>

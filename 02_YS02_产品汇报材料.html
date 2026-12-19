@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>YS02 产品汇报材料 · 方片组</title>
+<link rel="stylesheet" href="doc.css">
+<style>
+  .slide h2 { margin-bottom: 10px; }
+  .two { display: flex; gap: 14px; }
+  .two > div { flex: 1; }
+  .box { border: 1px solid #E2DED8; border-radius: 5px; padding: 9px 12px; background: #FCFBF9; }
+  .box h3 { margin-top: 0; }
+  .num { font-size: 22pt; color: #B23A28; font-weight: 700; line-height: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <h1>YS02 · 产品汇报材料</h1>
+  <div class="sub">救援机构 AI 工作台 · 队务管理工作台｜方片组 · 汇报提纲与讲稿要点</div>
+  <div class="meta">
+    <span><b>版本</b> v3.1（2026-11-03 冻结）</span>
+    <span><b>建议时长</b> 8–10 分钟讲 + 5 分钟演示</span>
+    <span><b>页数</b> 12</span>
+  </div>
+</div>
+
+<div class="note no-print">打印/导出 PDF 时每页即一屏，可直接投屏讲解；本提示框不会被打印。</div>
+
+<!-- 1 -->
+<div class="slide">
+  <span class="no-s">SLIDE 01 · 封面</span>
+  <h2>一个人能用的队务台，<br>一支队能共用的同一份事实</h2>
+  <p class="lead" style="margin-top:18px">救援机构 AI 工作台 · 队务管理工作台<br>
+  方片组：黄杰（组长）· 王燕斌 · 陈晨 · 栢涵 · 毛佳义 · 张洋<br>
+  在线入口 rescue-team-workbench.app.workbuddy.host ｜ 版本 v3.1 ｜ 2026-11-03</p>
+  <p class="mini" style="margin-top:22px">全部活动、队员、物资、文件均为比赛虚构样例。</p>
+</div>
+
+<!-- 2 -->
+<div class="slide">
+  <span class="no-s">SLIDE 02 · 今天要回答的三个问题</span>
+  <h2>为什么这样设计 · 功能怎么满足 · 后续怎么长</h2>
+  <div class="two" style="margin-top:16px">
+    <div class="box"><div class="num">01</div><h3>为什么这样设计</h3>
+      <p>队务的真实困扰不是"缺一个系统"，是<b>同一个事实存在好几个版本</b>，且<b>结论回不到原文</b>。所以设计只围绕两条：只维护一次、能查来源。</p></div>
+    <div class="box"><div class="num">02</div><h3>功能怎么满足</h3>
+      <p>九个功能区不是九个页面，是<b>一条链</b>：项目挂任务，任务出日志，日志和知识一起进 AI，AI 出周报还要人点头。</p></div>
+    <div class="box"><div class="num">03</div><h3>后续怎么长</h3>
+      <p>不动骨架加模块：复用已有 ID 与页面骨架，先备份再迁移，新字段给默认值，用既有台账做回归。</p></div>
+  </div>
+  <div class="evi">讲解要点：不要念菜单。先说"我们解决的是同一份事实"，后面每个功能都是这句话的证据。</div>
+</div>
+
+<!-- 3 -->
+<div class="slide">
+  <span class="no-s">SLIDE 03 · 设计理念（一）服务谁</span>
+  <h2>五类使用者，五种具体的卡点</h2>
+  <table>
+    <thead><tr><th style="width:92px">使用者</th><th style="width:150px">最痛的一句话</th><th>我们要给他的东西</th></tr></thead>
+    <tbody>
+    <tr><td><b>队长</b></td><td>"上次那个弄完没？"</td><td>总览一眼看今天、待确认、在动的项目</td></tr>
+    <tr><td><b>队务/文员</b></td><td>"这个数三个表不一样"</td><td>同一事实只维护一次，改动留痕可追</td></tr>
+    <tr><td><b>库管员</b></td><td>"借给谁了、还了没"</td><td>借出/归还记流水，待检装备单列</td></tr>
+    <tr><td><b>培训负责人</b></td><td>"哪一版才是有效的"</td><td>版本可辨、正文可搜、原文可开</td></tr>
+    <tr><td><b>普通队员</b></td><td>"我该干啥"</td><td>首页待办推送，手机上也能用</td></tr>
+    </tbody>
+  </table>
+  <div class="evi">证据：开手机宽度截屏，五类角色登录后首屏各不相同（角色权限矩阵 6×13×4）。</div>
+</div>
+
+<!-- 4 -->
+<div class="slide">
+  <span class="no-s">SLIDE 04 · 设计理念（二）五条原则</span>
+  <h2>原则必须有功能作证，否则就是口号</h2>
+  <table>
+    <thead><tr><th style="width:150px">原则</th><th style="width:200px">功能载体</th><th>现场怎么验</th></tr></thead>
+    <tbody>
+    <tr><td>① 同一事实只维护一次</td><td>任务单属一个项目；物资单一状态</td><td>项目里改状态，任务中心同步</td></tr>
+    <tr><td>② 结论可回查来源</td><td>kb_id@version + 原文路径</td><td>搜"先登记"→ KB02 v2 → 开原文</td></tr>
+    <tr><td>③ 人工确认才采纳</td><td>选材包 → 任务包 → 导回 → 采纳</td><td>不点采纳，周报不落库</td></tr>
+    <tr><td>④ 未知不猜补</td><td>缺负责人/缺日期标"待确认"</td><td>总览置顶提醒缺口</td></tr>
+    <tr><td>⑤ 一次操作留一痕</td><td>traces + mhistory 字段级留痕</td><td>改数量看到旧值→新值+人+时间</td></tr>
+    </tbody>
+  </table>
+  <div class="evi">一句话收口：救援场景里，<b>错的数据比没有数据更危险</b>，所以宁可标"待确认"，也不让系统替人编。</div>
+</div>
+
+<!-- 5 -->
+<div class="slide">
+  <span class="no-s">SLIDE 05 · 取舍与一次真实修改</span>
+  <h2>我们主动放弃了三样东西</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tbody>
+        <tr><td><b>不做</b>实时多人协同</td><td>改为增量 diff + 操作痕迹</td></tr>
+        <tr><td><b>不做</b>可配置审批流引擎</td><td>只留注册审核 + 归还确认</td></tr>
+        <tr><td><b>不做</b>AI 自动写库</td><td>一律进候选，人工采纳</td></tr>
+        </tbody>
+      </table>
+      <p class="mini">理由：这三样都贵，且验收不加分；而"数据可信"是救援场景的硬要求。</p>
+    </div>
+    <div class="box">
+      <h3>一次设计修改：手机端表格</h3>
+      <p><b>改前：</b>手机上 10 列任务表横向溢出，把页面宽度撑到 807px，导致按屏宽判断的适配逻辑<b>自己失效</b>——越"适配"越乱。</p>
+      <p><b>改后：</b>不再靠屏宽判断，统一给表格打标记、由样式表在窄屏转成"卡片 + 字段名"，并把弹窗按钮固定在底部。</p>
+      <p class="mini">结果：390px 宽度下 10 个页面 0 横向溢出（脚本实测）。这条最能说明"我们改的是根因，不是表象"。</p>
+    </div>
+  </div>
+  <div class="evi">讲解要点：这一页讲的是<b>设计判断力</b>——为什么砍、为什么这样修，比功能列表更能拿分。</div>
+</div>
+
+<!-- 6 -->
+<div class="slide">
+  <span class="no-s">SLIDE 06 · 功能设计（一）模块与入口</span>
+  <h2>九个功能区 + 个人中心，只靠 ID 挂钩</h2>
+  <table>
+    <thead><tr><th style="width:34px" class="c">#</th><th style="width:110px">功能区</th><th>入口与关键字段</th></tr></thead>
+    <tbody>
+    <tr><td class="c">1</td><td>工作总览</td><td>登录首屏：今日任务 / 待确认 / 近期项目 / 快捷入口 / 我的待办</td></tr>
+    <tr><td class="c">2</td><td>任务中心</td><td>侧栏 02：T 编号、负责人、起止、状态、优先级、project_id</td></tr>
+    <tr><td class="c">3</td><td>项目管理</td><td>P-PX-01 · P-WZ-01 详情：四栏关联（任务/知识/物资/日志）</td></tr>
+    <tr><td class="c">4</td><td>知识库</td><td>KB01–06 共 7 版本：正文检索、片段、版本、原文路径</td></tr>
+    <tr><td class="c">5</td><td>物资台账</td><td>M01–M10：数量/单位/状态/库位/责任人/盘点；待检单列</td></tr>
+    <tr><td class="c">6</td><td>工作日志</td><td>草稿 / 已发送两态；成果、证据、问题、下一步</td></tr>
+    <tr><td class="c">7</td><td>AI 整理与周报</td><td>选材 → 任务包 → 导回校验 → 采纳；包 ID 可查</td></tr>
+    <tr><td class="c">8</td><td>数据导入</td><td>CSV 预览 / 字段检查 / 按 ID 更新 / 冲突提示 / 批次报告</td></tr>
+    <tr><td class="c">9</td><td>设置与备份</td><td>保存状态、导出、恢复、样例隔离、痕迹查询、权限矩阵</td></tr>
+    </tbody>
+  </table>
+  <div class="evi">数据关系：项目 1—n 任务 1—n 日志；知识 n—n 项目；物资 1—n 变更；包 1—n 周报。全部外键落地，杜绝"同名不同物"。</div>
+</div>
+
+<!-- 7 -->
+<div class="slide">
+  <span class="no-s">SLIDE 07 · 功能设计（二）一条完整路径</span>
+  <h2>从一份专业资料，到一条可追溯的周报</h2>
+  <p style="font-size:11.5pt;line-height:2.1"><b>① 入库</b> 《环球计划》/CHS 导入，KB02 保留 v1、v2 →
+  <b>② 辨版</b> 列表按 <code>kb_id@version</code> 显示有效版 →
+  <b>③ 检索</b> 搜"先登记"，命中正文片段与所在章节 →
+  <b>④ 定位</b> 点"打开原文"回到本地原始文件 →
+  <b>⑤ 选材</b> 勾选该条进选材包（只带被选中的来源）→
+  <b>⑥ 交给 AI</b> 生成任务包，复制到 WorkBuddy 执行 →
+  <b>⑦ 导回校验</b> 逐条核对引用 ID 与版本是否对得上 →
+  <b>⑧ 采纳</b> 人工点采纳，周报落库并写痕迹</p>
+  <div class="evi">这条链是九个模块里<b>唯一必须跨模块协作</b>的路径，也是最容易造假的路径——所以每一步都留了 ID：包 ID、引用 ID、版本号、操作人。</div>
+</div>
+
+<!-- 8 -->
+<div class="slide">
+  <span class="no-s">SLIDE 08 · 完成状态</span>
+  <h2>九个必做 9/9，发散能力另报 8 项</h2>
+  <table>
+    <thead><tr><th style="width:44px" class="c">状态</th><th style="width:56px" class="c">数量</th><th>内容</th></tr></thead>
+    <tbody>
+    <tr><td class="c"><span class="tag ok">已完成</span></td><td class="c"><b>9</b></td><td>总览、任务、项目、知识库、物资、日志、AI 周报、数据导入、设置备份</td></tr>
+    <tr><td class="c"><span class="tag ok">已完成</span></td><td class="c"><b>8</b></td><td>云端共享与多端同步、六角色权限、照片上云、个人待办推送、AI 值班员、移动端卡片化、操作痕迹、演示/云端双模</td></tr>
+    <tr><td class="c"><span class="tag part">部分</span></td><td class="c">2</td><td>知识库检索为关键词匹配（未做语义检索）；导入支持 CSV（未做 Excel 直读）</td></tr>
+    <tr><td class="c"><span class="tag no">未做</span></td><td class="c">3</td><td>多人实时协同、培训考核档案、跨队调拨——已列入扩展路线，不作为已完成功能计分</td></tr>
+    </tbody>
+  </table>
+  <div class="evi">口径说明：<b>未来计划只用来说明设计思考，不冒充已完成</b>。这条先说清，后面演示才对得上。</div>
+</div>
+
+<!-- 9 -->
+<div class="slide">
+  <span class="no-s">SLIDE 09 · 现场演示脚本（8 步 · 约 5 分钟）</span>
+  <h2>每步只说一句"我要证明什么"</h2>
+  <table>
+    <thead><tr><th style="width:26px" class="c">#</th><th style="width:78px">操作</th><th style="width:186px">说什么</th><th>看什么结果</th></tr></thead>
+    <tbody>
+    <tr><td class="c">1</td><td>登录 → 总览</td><td>角色不同，首屏不同</td><td>待办与待确认置顶</td></tr>
+    <tr><td class="c">2</td><td>改一条任务状态</td><td>同一事实只维护一次</td><td>总览计数同步变化</td></tr>
+    <tr><td class="c">3</td><td>打开 P-WZ-01 → 物资栏</td><td>项目能穿到物资交接</td><td>看到交接记录与物资 ID</td></tr>
+    <tr><td class="c">4</td><td>知识库搜"先登记"</td><td>结论能回到原文与版本</td><td>命中 KB02 v2 片段 + 原文路径</td></tr>
+    <tr><td class="c">5</td><td>物资 M03 借出 → 归还</td><td>借还必须留流水</td><td>借出时间必填、数量校验、变更留痕</td></tr>
+    <tr><td class="c">6</td><td>导入同一份 CSV 两次</td><td>重复导入不新增</td><td>第二批报告显示"已存在/跳过"</td></tr>
+    <tr><td class="c">7</td><td>选材 → 任务包 → 导回 → 采纳</td><td>人点头才算数</td><td>包 ID、引用 ID、采纳痕迹</td></tr>
+    <tr><td class="c">8</td><td>手机宽度刷新总览</td><td>队员在现场也能用</td><td>卡片化列表、按钮都在屏内</td></tr>
+    </tbody>
+  </table>
+  <div class="evi">彩排提醒：第 6、7 步最容易被追问，提前把"重复导入的批次报告"和"导回校验的差异提示"两屏准备好。</div>
+</div>
+
+<!-- 10 -->
+<div class="slide">
+  <span class="no-s">SLIDE 10 · 后续扩展（一）培训与考核档案</span>
+  <h2>把"人会什么"也变成可查事实</h2>
+  <table class="kv">
+    <tbody>
+    <tr><th>目标与使用者</th><td>扩展名称：<b>队员培训与资质档案</b>；用户问题：谁持什么证、什么时候到期、今年课时够不够；优先级：高（队务每年必做，目前全在纸面）</td></tr>
+    <tr><th>现有基础与影响</th><td>复用<b>队员名册（res/members）</b>与<b>项目</b>；新增 <code>courses</code>（课程/课时）、<code>certs</code>（证书/有效期）两张表；关联 <code>member_id</code>、<code>project_id</code>；不改动现有字段</td></tr>
+    <tr><th>实施步骤</th><td>① 定字段与到期规则 → ② 名册页加"资质"页签 → ③ 到期前 30 天在总览推提醒 → ④ 导出年检表；各步产物：字段表 / 页面 / 提醒规则 / 导出模板</td></tr>
+    <tr><th>依赖与迁移</th><td>需要：现行考核标准（队内规定）；迁移：先导出备份，新表独立建立，名册只加外键，旧数据零改动；回滚＝删新表</td></tr>
+    <tr><th>验收与风险</th><td>成功用例：录入证书→到期提醒→续证；边界：无证书、证书已过期、一人多证；风险：考核标准未定稿，先用可配置字段承接</td></tr>
+    <tr><th>责任与状态</th><td>负责人 C（数据）+ B（页面），复核 E；状态：<b>后续计划</b>（未实现，不计发散分）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 11 -->
+<div class="slide">
+  <span class="no-s">SLIDE 11 · 后续扩展（二）跨队物资调拨</span>
+  <h2>一支队的台账，扩成联动的资源网</h2>
+  <table class="kv">
+    <tbody>
+    <tr><th>目标与使用者</th><td>扩展名称：<b>跨队物资调拨</b>；用户问题：邻队缺装备时，谁有、调多少、怎么还；优先级：中（联合行动时才需要）</td></tr>
+    <tr><th>现有基础与影响</th><td>复用<b>物资 ID</b>与<b>项目 ID</b>；新增 <code>transfers</code>（调出队/调入队/数量/状态）；物资表增加 <code>owner_org</code>，默认本单位</td></tr>
+    <tr><th>实施步骤</th><td>① 定义调拨状态机（申请→发出→签收→归还）→ ② 物资页加"调拨"动作 → ③ 生成双方各一条流水 → ④ 盘点时按归属过滤</td></tr>
+    <tr><th>依赖与迁移</th><td>需要：对方队的组织标识；迁移：<code>owner_org</code> 给默认值＝本单位，历史记录不受影响；先备份再改表</td></tr>
+    <tr><th>验收与风险</th><td>成功：调出 2 台→双方台账同步减增；异常：部分归还、重复提交、签收超时；风险：跨队数据权限，需先定"谁能看谁的台账"</td></tr>
+    <tr><th>责任与状态</th><td>负责人 C，复核 L；状态：<b>后续计划</b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 12 -->
+<div class="slide">
+  <span class="no-s">SLIDE 12 · 证据与交付</span>
+  <h2>所有结论都能落到一个文件、一张图、一个时间点</h2>
+  <table>
+    <thead><tr><th style="width:80px">编号</th><th style="width:180px">资料</th><th>它能证明什么</th></tr></thead>
+    <tbody>
+    <tr><td>YS01</td><td>设计思路与功能介绍</td><td>为什么这样设计、模块与数据关系、功能状态、成员贡献</td></tr>
+    <tr><td>YS03</td><td>功能与质量验收记录</td><td>24 条用例的前置/操作/预期/实际/结论/复核人</td></tr>
+    <tr><td>YS04</td><td>发散功能申报单</td><td>8 项超出必做的能力，逐项带操作步骤与测试证据</td></tr>
+    <tr><td>YS05</td><td>交付与证据索引</td><td>版本、入口、数据与备份位置、截图时间点、限制与待修复</td></tr>
+    </tbody>
+  </table>
+  <div class="evi">收口一句话：<b>我们做的不是一个能点开的页面集合，是一份能被追问到底的数据。</b>——欢迎按任意一条 ID 现场抽查。</div>
+</div>
+
+<div class="foot"><span>方片组 · YS02 产品汇报材料 · v3.1</span><span>2026-11-03</span></div>
+</div>
+</body>
+</html>

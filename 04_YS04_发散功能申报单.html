@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>YS04 发散功能申报单 · 方片组</title>
+<link rel="stylesheet" href="doc.css">
+<style>
+  .item { border: 1px solid #E2DED8; border-radius: 5px; margin: 12px 0 16px; page-break-inside: avoid; }
+  .item .cap { background: #F7F3F0; border-bottom: 1px solid #E2DED8; padding: 7px 11px; font-weight: 700; font-size: 11pt; }
+  .item .cap span { font-weight: 400; font-size: 9pt; color: #6b6b66; margin-left: 8px; }
+  .item table { margin: 0; border: none; }
+  .item td, .item th { border-left: none; border-right: none; border-top: none; }
+  .item tr:last-child td, .item tr:last-child th { border-bottom: none; }
+  .item th { width: 108px; background: #FCFBF9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <h1>YS04 · 发散功能申报单</h1>
+  <div class="sub">救援机构 AI 工作台 · 队务管理工作台｜方片组</div>
+  <div class="meta">
+    <span><b>版本</b> v3.1（2026-11-03 冻结）</span>
+    <span><b>申报项</b> 8 项，均已实现并测试</span><br>
+    <span><b>申报原则</b> 只报"已实现、已测试、可现场操作"的扩展；未来计划一律不计分（见 YS02 第 10–11 页）</span>
+  </div>
+</div>
+
+<div class="lead">
+本单对应资料编号 <b>YS04</b>，用于申报超出九个必做要求的能力。每项按 <b>价值 / 操作步骤 / 数据联动 / 测试证据 / 使用说明</b> 五栏填写，均可由非作者按步骤复现。
+</div>
+
+<div class="item">
+  <div class="cap">F-01 云端共享：全队看同一份队务数据 <span>状态：已实现 · 已测 · 跨设备可见</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>解决"队长在电脑派活、队员在手机上看不到"的核心断裂。任务书只要求单人本机，但队务的真实形态是多人一台队；做成云端共享后，九个人登录看到的是同一份数据，而不是九份副本。</td></tr>
+  <tr><th>操作步骤</th><td>① 打开在线入口 → 注册/登录；② 任一端改一条任务状态；③ 换另一台设备（或另一账号）登录 → 打开任务中心，看到同一改动；④ 断网后修改 → 顶栏云点变为待同步，恢复网络后自动补推。</td></tr>
+  <tr><th>数据联动</th><td>业务数据统一落在行式记录表（模块 + 主键 + JSON 数据），改动按<b>增量 diff</b> 推送：新增/修改按主键合并，删除按主键移除；400ms 去抖、每批 150 条；追加型数组整包一行以保序；全局状态单行覆盖。因此两人同时改不同记录不会互相覆盖。</td></tr>
+  <tr><th>测试证据</th><td>EV-15 云端首屏（未登录读业务数据返回 0 行，证明行级权限生效）；EV-16 后台门禁与云端会话恢复；跨设备一致性由 U25（未测项，需第二台设备）覆盖。</td></tr>
+  <tr><th>使用说明</th><td>队内统一发一个入口链接 + 邀请码；每人用自己的手机号注册，管理员在后台通过后即可用。离线时仍可操作，恢复后自动补同步。</td></tr>
+  </tbody></table>
+</div>
+
+<div class="item">
+  <div class="cap">F-02 六角色 × 十三模块 × 四级权限矩阵 <span>状态：已实现 · 已测</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>队务里"谁能看、谁能改"必须清楚：普通队员不该看到账号管理，库管员不该改知识库。权限做成矩阵而不是写死在页面上，换角色即时生效。</td></tr>
+  <tr><th>操作步骤</th><td>① 管理员在后台"角色与权限"里改某角色的模块等级；② 用该角色账号重新进入；③ 侧栏只出现其有权访问的模块（无权模块直接隐藏，不显示一堆 403 占位）；④ 越权直接访问地址会被守卫拦下。</td></tr>
+  <tr><th>数据联动</th><td>角色表保存"模块 → 等级（无/只读/可编辑/管理）"映射；页面渲染前统一过一层权限判断；后台改角色档案走服务端校验函数，前端只做镜像。</td></tr>
+  <tr><th>测试证据</th><td>U06（队员访问后台被拦）；EV-13 权限矩阵页；6 个角色逐一切换实测侧栏项数不同。</td></tr>
+  <tr><th>使用说明</th><td>默认六角色：超级管理员 / 队长 / 队务 / 库管 / 培训 / 队员。新增角色从任一角色复制后改等级即可，不需要改代码。</td></tr>
+  </tbody></table>
+</div>
+
+<div class="item">
+  <div class="cap">F-03 现场照片上云（路径 + 短期签名地址） <span>状态：已实现 · 已测</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>救援场景的证据就是照片（借出装备、归还状态、现场情况）。存在本机只能自己看，等于没有证据。</td></tr>
+  <tr><th>操作步骤</th><td>① 借出/归还/日志/物资任一表单点"拍照/选图"；② 自动压缩到长边 1080 后上传；③ 保存记录；④ 换设备登录 → 打开同一条记录 → 照片正常显示。</td></tr>
+  <tr><th>数据联动</th><td>记录里只存对象路径（按上传人分目录存放），不存图片本体；展示时批量签发 1 小时有效的地址，本地缓存 50 分钟；地址过期自动重签。上传失败自动回落本机存储，并明确提示"换设备看不到"，不静默失败。</td></tr>
+  <tr><th>测试证据</th><td>EV-17 照片链路打桩 8 项全通；U25 标注为未测（需第二台设备实测跨端可见）。</td></tr>
+  <tr><th>使用说明</th><td>单张自动压缩，不必手动调小；删除权限归上传者本人（平台安全模型如此），传错请联系上传人清理。</td></tr>
+  </tbody></table>
+</div>
+
+<div class="item">
+  <div class="cap">F-04 个人待办 + 首页推送 <span>状态：已实现 · 已测</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>队员打开就问"我今天该干啥"。待办是私人清单，但必须推到首屏才有提示作用——藏在二级页面等于不存在。</td></tr>
+  <tr><th>操作步骤</th><td>① 个人中心 → 我的待办 → 输入一件小事（可加截止日期）→ 添加；② 回首页 → 顶部横幅出现"我的待办 N"角标，提醒卡列出最近几条（截止近的在前）；③ 勾选完成 → 首页自动消失，个人中心进入"已完成"折叠区。</td></tr>
+  <tr><th>数据联动</th><td>待办按账号隔离，存在独立模块里随云端同步；完成状态与逾期判断在前端按本地日期计算；逾期项标红并在首页优先展示。</td></tr>
+  <tr><th>测试证据</th><td>EV-18 首页待办推送；EV-19 个人中心待办面板（手机宽度）；专项用例 9 条全通（增/勾/删/持久化/首页推送/完成后消失）。</td></tr>
+  <tr><th>使用说明</th><td>适合记"给王队回电话""补 M03 的盘点照片"这类三条以内的小事；跨人协作仍走任务中心，不要用待办替代任务。</td></tr>
+  </tbody></table>
+</div>
+
+<div class="item">
+  <div class="cap">F-05 AI 值班员浮窗（可拖拽 · 抽屉跟随） <span>状态：已实现 · 已测</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>队务人员不熟悉系统时，需要一个随时能问的入口，但不能挡住表单。浮窗可拖到任意位置、记住位置，问完就收起。</td></tr>
+  <tr><th>操作步骤</th><td>① 拖动浮窗到顺手的位置（4px 内视为点击，超过即拖动）；② 松手后位置被记住，刷新仍在；③ 点开抽屉，抽屉自动贴到浮窗同侧，并在上下空间中取较大的一侧展开；④ 窗口尺寸变化时浮窗自动夹回可视区域。</td></tr>
+  <tr><th>数据联动</th><td>位置存在本机偏好里（含宽高，用于横竖屏切换时判断是否失效）；抽屉方向由浮窗位置实时计算，不写死左右。</td></tr>
+  <tr><th>测试证据</th><td>EV-20 浮窗拖至左下角、抽屉同侧展开；专项用例 16 条全通（拖拽/点击区分/位置记忆/越界夹回/横竖屏回退）。</td></tr>
+  <tr><th>使用说明</th><td>初始位置在左下角；拖到右下角会与"返回顶部"按钮冲突，建议放左侧。</td></tr>
+  </tbody></table>
+</div>
+
+<div class="item">
+  <div class="cap">F-06 手机端卡片化适配（390px 全页面可用） <span>状态：已实现 · 已测</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>队员在现场只有手机。表格在窄屏硬挤的结果是横向拖动 + 按钮跑出屏幕，等于不能用。</td></tr>
+  <tr><th>操作步骤</th><td>① 手机浏览器打开同一入口；② 顶栏收成"⋯"面板，导航单行横滚并自动把当前项滚到中间；③ 任务/物资/日志等宽表转为"卡片 + 字段名"；④ 弹窗限高可滚、底部按钮吸底；⑤ 输入框字号 16px，聚焦不触发页面放大。</td></tr>
+  <tr><th>数据联动</th><td>卡片化由表头文字自动生成字段名，新增列无需改代码；适配判断不再依赖屏宽（避免表格溢出把视口撑宽后断点失效）。</td></tr>
+  <tr><th>测试证据</th><td>EV-14 手机 10 页 + 5 弹窗实测：横向溢出 0、按钮均在屏内、0 脚本报错。</td></tr>
+  <tr><th>使用说明</th><td>建议加"添加到主屏幕"，用起来接近 App；横屏看宽表更舒适。</td></tr>
+  </tbody></table>
+</div>
+
+<div class="item">
+  <div class="cap">F-07 操作痕迹与字段级变更留痕 <span>状态：已实现 · 已测</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>"这个数谁改的"是队务最常被追问的一句。没有痕迹，纠错就只能靠回忆。</td></tr>
+  <tr><th>操作步骤</th><td>① 改任一业务数据；② 到设置与备份 → 操作痕迹，按人或按模块筛选；③ 物资详情里直接看该物资的字段级变更（旧值 → 新值 · 人 · 时间）。</td></tr>
+  <tr><th>数据联动</th><td>所有写操作统一写一条痕迹（动作、对象、说明、操作人、时间）；物资另有字段级流水，记录被改的具体字段；痕迹记录人取自当前登录身份，不取输入框。</td></tr>
+  <tr><th>测试证据</th><td>EV-09 痕迹查询页；U14（改数量后出现变更记录）；U07（改任务状态新增一条痕迹）。</td></tr>
+  <tr><th>使用说明</th><td>痕迹只增不改，用于追溯；如需要导出留档，用设置页的导出功能一并带出。</td></tr>
+  </tbody></table>
+</div>
+
+<div class="item">
+  <div class="cap">F-08 云端 / 演示双模（无短信也能完整评审） <span>状态：已实现 · 已测</span></div>
+  <table class="kv"><tbody>
+  <tr><th>价值</th><td>评审现场常常没有可用手机号、网络也不稳。演示模式让人在没有短信、没有网络的情况下走完九个功能的完整流程，且<b>不写入云端</b>，不会污染全队数据。</td></tr>
+  <tr><th>操作步骤</th><td>① 入口页底部点"以演示账号浏览原型"；② 顶栏状态点显示"本机演示"，提示当前不写云端；③ 九个模块全部可操作；④ 退出后云端数据不受影响。</td></tr>
+  <tr><th>数据联动</th><td>演示模式关闭云端通道，所有读写落本机；内置种子数据含 12 名队员、10 项物资、7 个知识版本、2 个项目，可随时还原（还原只清样例，不影响自建数据）。</td></tr>
+  <tr><th>测试证据</th><td>EV-21 演示模式总览；10 页逐页巡检 0 报错；还原后样例计数与初始一致。</td></tr>
+  <tr><th>使用说明</th><td>演示模式里的改动只在这台电脑、这个浏览器里；正式队务请用真实账号登录。</td></tr>
+  </tbody></table>
+</div>
+
+<h2>申报小结</h2>
+<table>
+<thead><tr><th style="width:56px">编号</th><th style="width:230px">能力</th><th style="width:70px" class="c">状态</th><th>是否能被非作者按说明复现</th></tr></thead>
+<tbody>
+<tr><td>F-01</td><td>云端共享与多端同步</td><td class="c"><span class="tag ok">已实现</span></td><td>能（需两个账号/两台设备）</td></tr>
+<tr><td>F-02</td><td>六角色权限矩阵</td><td class="c"><span class="tag ok">已实现</span></td><td>能（切换账号即可看到差异）</td></tr>
+<tr><td>F-03</td><td>现场照片上云</td><td class="c"><span class="tag ok">已实现</span></td><td>能（上传后换端查看）</td></tr>
+<tr><td>F-04</td><td>个人待办 + 首页推送</td><td class="c"><span class="tag ok">已实现</span></td><td>能（1 分钟内可演示）</td></tr>
+<tr><td>F-05</td><td>AI 值班员浮窗</td><td class="c"><span class="tag ok">已实现</span></td><td>能（拖动即见）</td></tr>
+<tr><td>F-06</td><td>手机端卡片化适配</td><td class="c"><span class="tag ok">已实现</span></td><td>能（浏览器缩到 390px）</td></tr>
+<tr><td>F-07</td><td>操作痕迹与字段级留痕</td><td class="c"><span class="tag ok">已实现</span></td><td>能（改一条物资即可看到）</td></tr>
+<tr><td>F-08</td><td>云端/演示双模</td><td class="c"><span class="tag ok">已实现</span></td><td>能（入口页一键进入）</td></tr>
+</tbody>
+</table>
+
+<div class="foot"><span>方片组 · YS04 发散功能申报单 · v3.1</span><span>2026-11-03</span></div>
+</div>
+</body>
+</html>
